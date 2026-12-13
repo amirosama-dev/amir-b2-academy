@@ -1,0 +1,6 @@
+server.py
+START_ACADEMY.bat
+build_day07_academy_audio.py
+progress/
+__pycache__/
+*.pyc

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amir B2 Academy — 21-Day Mastery Roadmap</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LUXURY PITCH-BLACK STICKY HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap" id="brand-home-btn" role="button" tabindex="0">
+        <img src="assets/logo.jpg" alt="Amir B2 Academy" class="brand-logo" />
+        <div>
+          <div class="brand-title">AMIR B2 ACADEMY</div>
+          <div class="brand-sub">21-Day Call Center Mastery Roadmap</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="top-icon-btn" id="btn-open-vault" title="Weak Words Vault">
+          <span>🚩</span>
+          <span class="hide-xs">Vault</span>
+          <span class="pill-count" id="badge-vault">0</span>
+        </button>
+        <button class="top-icon-btn" id="btn-open-analytics" title="Bug Tracker & Coach Inbox">
+          <span>📊</span>
+          <span class="hide-xs">Stats</span>
+          <span class="pill-count" id="badge-inbox">0</span>
+        </button>
+        <div class="sync-pill" id="sync-pill" title="Live sync with Coach">
+          <span class="sync-dot"></span>
+          <span id="sync-text">Syncing...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TOP 21-DAY ROADMAP RAIL (ALWAYS ORGANIZED AT TOP ON HOME) -->
+  <section class="roadmap-rail-wrap" id="roadmap-rail-wrap">
+    <div class="roadmap-rail-inner">
+      <div class="rail-header">
+        <div class="rail-phases" id="rail-phases"></div>
+        <div class="rail-progress-label" id="rail-progress-label">Day 07 / 21</div>
+      </div>
+      <div class="rail-track" id="rail-track"></div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="container" id="main-root"></main>
+
+  <!-- ASK COACH MODAL -->
+  <div class="coach-modal-bg" id="coach-modal-bg">
+    <div class="coach-modal">
+      <div class="eyebrow gold">LIVE COACH INBOX</div>
+      <h3 class="ar" style="margin:6px 0;">❓ علّم على النقطة دي عشان الكوتش يشرحهالك</h3>
+      <div id="coach-modal-target" class="muted" style="margin-bottom:12px; font-weight:700; color:#f4f4f5;"></div>
+      <textarea id="coach-modal-note" class="email-area ar" style="min-height:95px;" placeholder="(اختياري) اكتب إيه اللي لخبطك بالظبط..."></textarea>
+      <div class="btn-row space-between keep-inline" style="margin-top:12px;">
+        <button class="btn btn-ghost" id="btn-coach-cancel">إلغاء</button>
+        <button class="btn btn-gold" id="btn-coach-save">حفظ للكوتش ✅</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- MODULAR SCRIPTS -->
+  <script src="data/roadmap.js"></script>
+  <script src="data/days/day07.js"></script>
+  <script src="grader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
