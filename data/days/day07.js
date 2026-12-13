@@ -18,9 +18,9 @@
     subtitleAr: "مذاكرة مركزة خطوة بخطوة بدون زحمة — كل شاشة فيها هدف واحد بس عشان تثبّت الكلمات والقواعد من أول مرة.",
     estimatedMin: "20–30 min (Silent)",
     targetsAr: [
-      "6 كلمات Concentrix مركزة (مجموعتين × 3 كلمات) ببطاقات تفاعلية + لعبة توصيل",
-      "4 جولات جرامر: قاعدة واحدة واضحة ⬅️ 3 أسئلة فورية عليها",
-      "تدريب ذاكرة الـ 5 ثواني جملة بجملة + محادثة استنتاج نيتف",
+      "6 كلمات Concentrix مركزة (مجموعتين × 3 كلمات) بصيغة SYNONYM / ANTONYM",
+      "قاعدتين جرامر أساسيتين (جولتين × 3 فخاخ Concentrix = 6 أسئلة)",
+      "3 جمل ذاكرة 5 ثواني + محادثة استنتاج نيتف (4 أسئلة)",
       "تمرين سرعة كتابة إيميل TP فوق 30 WPM",
     ],
 
@@ -182,40 +182,24 @@
       ],
     },
 
-    // ---------------- MODULE 2: GRAMMAR SNIPER (4 FOCUSED ROUNDS: 1 RULE -> 3 TRAPS) ----------------
+    // ---------------- MODULE 2: GRAMMAR SNIPER (2 FOCUSED ROUNDS × 3 EXAM TRAPS = 6) ----------------
     grammar: {
       lessons: [
         {
           id: "gl1",
-          badge: "ROUND 1 • CONCENTRIX FIX",
-          title: "Uncountable Nouns = Singular Verb",
+          badge: "ROUND 1 • CONCENTRIX GRAMMAR FIX #1",
+          title: "Uncountable Nouns & 'The number of' = Singular Verb",
           wrongEx: "Most of the milk are going bad. / The informations are helpful.",
           rightEx: "Most of the milk HAS gone bad. / The information IS helpful.",
-          explainAr: "الأسماء غير المعدودة (milk, water, information, advice, news) وكمان (The number of + جمع) بياخدوا فعل مفرد دائماً: HAS / IS — مش ARE / HAVE!",
+          explainAr: "الأسماء غير المعدودة (milk, water, information, advice, news) وكمان (The number of + جمع) بتتعامل معاملة المفرد دائماً: HAS / IS — مش ARE / HAVE!",
         },
         {
           id: "gl2",
-          badge: "ROUND 2 • PREPOSITIONS",
-          title: "Transport (by sea) & Call Center (ON)",
-          wrongEx: "go to Boston to sea / focus in / put you in hold",
-          rightEx: "go to Boston BY sea / focus ON / place you ON hold",
-          explainAr: "وسائل السفر بتاخد BY بدون the (by sea, by air, by train). وفي المكالمات دائماً: focus ON و ON hold!",
-        },
-        {
-          id: "gl3",
-          badge: "ROUND 3 • PAST + BUG B6 (-ed)",
-          title: "Never 'was + Past' & 1-Beat '-ed' Rule",
-          wrongEx: "He was always ate. / face-ed, thank-ed (2 beats)",
-          rightEx: "He WAS EATING. / faced (FAYST), thanked (THANKT) — 1 beat!",
-          explainAr: "ممنوع was + ماضي (was ate / was won)! الصح was + ing. وفي النطق: بنزود مقطع (-id) بس لو الفعل آخره T أو D (requested, ended) — غير كده مقطع واحد ناعم!",
-        },
-        {
-          id: "gl4",
-          badge: "ROUND 4 • DAY 06 PRECISION",
-          title: "Feelings (-ed), Irregular Past & 'should have'",
-          wrongEx: "I felt exciting / I buyed / customer angry / should to",
-          rightEx: "I felt EXCITED / I BOUGHT / ANGRY customer / SHOULD HAVE apologized",
-          explainAr: "مشاعر الشخص بتاخد -ed (excited)، ماضي buy هو bought، الصفة قبل الاسم (angry customer)، والندم/اللوم في الماضي: should have + V3.",
+          badge: "ROUND 2 • CONCENTRIX GRAMMAR FIX #2",
+          title: "Never 'was + Past Simple' & Transport/Call Prepositions",
+          wrongEx: "He was always ate. / go to Boston to sea / focus in / in hold",
+          rightEx: "He WAS EATING. / go to Boston BY sea / focus ON / ON hold",
+          explainAr: "ممنوع was + ماضي (was ate / was won) — الصح was + verb-ing! ووسائل السفر بتاخد BY بدون the (by sea, by train)، وفي المكالمات دائماً: focus ON و ON hold.",
         },
       ],
       quiz: [
@@ -223,83 +207,52 @@
           id: "gq1", ruleId: "gl1",
           prompt: "Choose the grammatically correct sentence:",
           options: ["Most of the milk are going bad.", "Most of the milk has gone bad.", "Most of the milks have gone bad.", "Most of the milk were gone bad."],
-          answer: 1, explainAr: "milk غير معدودة ⬅️ تاخد فعل مفرد HAS gone bad.",
+          answer: 1, explainAr: "كلمة milk غير معدودة (Uncountable) ⬅️ تاخد فعل مفرد HAS gone bad.",
         },
         {
           id: "gq4", ruleId: "gl1",
-          prompt: "Which sentence uses 'information' correctly?",
+          prompt: "Choose the grammatically correct sentence:",
           options: ["The informations you sent are helpful.", "The information you sent are helpful.", "The information you sent is helpful.", "An information you sent is helpful."],
           answer: 2, explainAr: "information غير معدودة: بدون s ولا an وبتاخد فعل مفرد 'is'.",
         },
         {
           id: "gq11", ruleId: "gl1",
-          prompt: "'The number of calls to our support line ________ steadily this month.'",
-          options: ["have been increasing", "are increasing", "has been increasing", "were increasing"],
-          answer: 2, explainAr: "'The number of + جمع' الفاعل هو (العدد = مفرد) ⬅️ HAS been increasing!",
+          prompt: "Choose the grammatically correct sentence:",
+          options: [
+            "The number of calls have been increasing steadily.",
+            "The number of calls are increasing steadily.",
+            "The number of calls has been increasing steadily.",
+            "The number of calls were increasing steadily.",
+          ],
+          answer: 2, explainAr: "'The number of + جمع' الفاعل هو كلمة (The number = العدد = مفرد) ⬅️ HAS been increasing!",
+        },
+        {
+          id: "gq3", ruleId: "gl2",
+          prompt: "Choose the grammatically correct sentence:",
+          options: ["He was always ate in a hurry.", "He was eating in a hurry.", "He is ate in a hurry yesterday.", "He were eating in a hurry."],
+          answer: 1, explainAr: "ممنوع was + ماضي (was ate)! الصح الماضي المستمر 'was eating'.",
         },
         {
           id: "gq2", ruleId: "gl2",
           prompt: "Choose the grammatically correct sentence:",
           options: ["We all decided to go to Boston to sea.", "We all decided to go to Boston in sea.", "We all decided to go to Boston by sea.", "We all decided to go to Boston by the sea."],
-          answer: 2, explainAr: "السفر بحراً بيتقال 'by sea' بدون the.",
+          answer: 2, explainAr: "السفر بحراً بيتقال 'by sea' بدون the (زي by air / by train).",
         },
         {
           id: "gq9", ruleId: "gl2",
-          prompt: "'Let me place you ________ hold while I focus ________ resolving your ticket.'",
-          options: ["in / in", "on / in", "on / on", "at / on"],
-          answer: 2, explainAr: "دائماً: place you ON hold + focus ON!",
-        },
-        {
-          id: "gq12", ruleId: "gl2",
-          prompt: "Choose the 100% clean B2 sentence (preposition + verbs):",
-          options: [
-            "He wanted to returning to her family after he was won the war.",
-            "He wanted to return to his family after he won the war.",
-            "He is wanted to return to his family after he won the war.",
-            "He focused in returning to his family.",
-          ],
-          answer: 1, explainAr: "to + المصدر (to return) + his للرجل + he won بدون was!",
-        },
-        {
-          id: "gq3", ruleId: "gl3",
           prompt: "Choose the grammatically correct sentence:",
-          options: ["He was always ate in a hurry.", "He was eating in a hurry.", "He is ate in a hurry yesterday.", "He were eating in a hurry."],
-          answer: 1, explainAr: "ممنوع was + ماضي (was ate)! الصح was eating.",
-        },
-        {
-          id: "gq5", ruleId: "gl3",
-          prompt: "BUG B6 (-ed): Which verb DOES add an extra '-id' syllable?",
-          options: ["faced", "received", "requested", "saved"],
-          answer: 2, explainAr: "request آخرها T ⬅️ re-KWES-tid. إنما faced / received / saved بدون مقطع زيادة!",
-        },
-        {
-          id: "gq6", ruleId: "gl3",
-          prompt: "BUG B6 (-ed): How many beats should 'thanked' have?",
-          options: ["2 beats (thank-ed)", "1 smooth beat (THANKT)", "3 beats", "Same as 'ended'"],
-          answer: 1, explainAr: "thank آخرها K (مش T/D) ⬅️ مقطع واحد ناعم: THANKT!",
-        },
-        {
-          id: "gq7", ruleId: "gl4",
-          prompt: "Fix Day 06 Odyssey: 'When I watched the movie, I ________.'",
-          options: ["felt exciting", "feel exciting", "felt excited", "was felt excited"],
-          answer: 2, explainAr: "أنت اللي حسيت بالإثارة ⬅️ felt excited (بـ -ed)!",
-        },
-        {
-          id: "gq8", ruleId: "gl4",
-          prompt: "Fix Day 06 Starbucks: 'Yesterday on my break, I went next door and ________ a sandwich.'",
-          options: ["buyed", "bought", "was buy", "buying"],
-          answer: 1, explainAr: "ماضي buy هو bought — مفيش حاجة اسمها buyed!",
-        },
-        {
-          id: "gq10", ruleId: "gl4",
-          prompt: "'The ________ waited 20 minutes; the agent ________ apologized immediately.'",
-          options: ["customer angry / should", "angry customer / should have", "angry customer / should to", "customer angry / should has"],
-          answer: 1, explainAr: "الصفة قبل الاسم (angry customer) + should have + التصريف التالت!",
+          options: [
+            "Let me place you in hold while I focus in your request.",
+            "Let me place you on hold while I focus in your request.",
+            "Let me place you on hold while I focus on your request.",
+            "Let me place you at hold while I focus on your request.",
+          ],
+          answer: 2, explainAr: "دائماً في الكول سنتر: place you ON hold + focus ON!",
         },
       ],
     },
 
-    // ---------------- MODULE 3: LISTENING & MEMORY LAB (1-BY-1 STEPPER + DIALOGUE) ----------------
+    // ---------------- MODULE 3: LISTENING & MEMORY LAB (3 CLIPS + 1 DIALOGUE) ----------------
     listening: {
       memoryDrills: [
         {
@@ -319,18 +272,6 @@
           fullText: "Please tell me your ticket number so that I can process your details.",
           chunks: ["Please tell me", "your ticket number", "so that", "I can process", "your details."],
           tipAr: "اربط النصين بـ so that (لكي).",
-        },
-        {
-          id: "mem4", audio: "audio/day07/memory/m4.mp3", voiceTag: "US Female • 11 words",
-          fullText: "The number of visitors to the website has been increasing steadily.",
-          chunks: ["The number of visitors", "to the website", "has been", "increasing steadily."],
-          tipAr: "افتكر القاعدة: The number of visitors ... has been!",
-        },
-        {
-          id: "mem5", audio: "audio/day07/memory/m5.mp3", voiceTag: "UK Female • 11 words",
-          fullText: "I take full responsibility for every unanswered question on this call.",
-          chunks: ["I take", "full responsibility", "for every", "unanswered question", "on this call."],
-          tipAr: "جملة كول سنتر فخمة استخدمها في أي Roleplay!",
         },
       ],
       conversation: {

@@ -22,8 +22,8 @@
 
   const STAGES = [
     { key: "vocab", num: 1, icon: "📚", title: "Vocabulary Mastery", titleAr: "إتقان 6 كلمات يومياً (مجموعتين × 3 كلمات + توصيل + اختبار)", whyAr: "الخطوة 1: نفهم ونثبت الـ 6 كلمات الجدد بتركيز عالي 100%." },
-    { key: "grammar", num: 2, icon: "⚙️", title: "Grammar Sniper", titleAr: "قناص الجرامر (4 جولات — قاعدة واحدة ⬅️ 3 فخاخ)", whyAr: "الخطوة 2: نثبت قواعد Concentrix و Day 06 عشان نلقط تركيب الجمل صح." },
-    { key: "listening", num: 3, icon: "🎧", title: "Listening & 5s Memory", titleAr: "الاستماع وذاكرة الـ 5 ثواني + محادثة استنتاج", whyAr: "الخطوة 3: ندرب الودن والذاكرة بعد ما الكلمات والجرامر بقوا جاهزين في دماغك." },
+    { key: "grammar", num: 2, icon: "⚙️", title: "Grammar Sniper", titleAr: "قناص الجرامر (قاعدتين × 3 فخاخ Concentrix = 6 أسئلة)", whyAr: "الخطوة 2: نثبت أهم قاعدتين في Concentrix بدون حشو." },
+    { key: "listening", num: 3, icon: "🎧", title: "Listening & 5s Memory", titleAr: "3 جمل ذاكرة 5 ثواني + محادثة استنتاج نيتف", whyAr: "الخطوة 3: ندرب الودن والذاكرة على السرعة الطبيعية." },
     { key: "writing", num: 4, icon: "⌨️", title: "Timed Email & 30+ WPM", titleAr: "كتابة إيميل TP مؤقت بسرعة 30+ كلمة/دقيقة", whyAr: "الخطوة 4: نطبّق كل ده عملياً في كتابة احترافية سريعة بدون أخطاء." },
     { key: "speaking", num: 5, icon: "🎙️", title: "Speaking Mission", titleAr: "مهمة التحدث والـ Shadowing (تسجيل لما صوتك يرتاح)", whyAr: "الخطوة 5: التطبيق الصوتي النهائي — تبعت الفويسات في الشات عشان نفتح اليوم الجاي." },
   ];
