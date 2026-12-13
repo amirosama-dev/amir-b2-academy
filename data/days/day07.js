@@ -66,6 +66,7 @@
           exampleAr: "المديرين وصلوا لقرار بالإجماع للموافقة على الاسترجاع.",
           synonym: "Agreed",
           antonym: "Split",
+          examStem: "Choose the closest ANTONYM (opposite meaning) for: UNANIMOUS ➜ Split",
           hookAr: "أولها UNI زي United = كلهم رأي واحد ⬅️ عكسها Split (منقسم).",
         },
         {
@@ -81,6 +82,7 @@
           exampleAr: "هي مدربة بارزة ومرموقة في مجال الكول سنتر.",
           synonym: "Respected",
           antonym: "Inferior",
+          examStem: "Choose the closest ANTONYM (opposite meaning) for: EMINENT ➜ Inferior",
           hookAr: "شخصية عالية المكانة فوق ⬅️ عكسها في الامتحان Inferior (أقل شأناً).",
         },
         {
@@ -96,6 +98,7 @@
           exampleAr: "المكان كله كان فيه جو من الملل والفتور لأن الكل كان شكله زهقان.",
           synonym: "Boredom",
           antonym: "Excitement",
+          examStem: "Select the most accurate word: \"The whole place had an air of _____, as everyone seemed uninterested.\" ➜ dullness",
           hookAr: "لما تشوف كلمة uninterested أو bored في الجملة ⬅️ اختار Dullness فوراً!",
         },
         {
@@ -111,6 +114,7 @@
           exampleAr: "اجتهادها ودقتها في مراجعة التذاكر ساعدوها تترقّى.",
           synonym: "Hard work",
           antonym: "Laziness",
+          examStem: "Choose the closest SYNONYM (same meaning) for: DILIGENCE ➜ Hard work / Carefulness",
           hookAr: "كلمة إيجابية 100% (اجتهاد) — أوعى تخلطها مع Dullness (ملل)!",
         },
         {
@@ -126,6 +130,7 @@
           exampleAr: "إحنا بندّي أولوية خاصة لعملائنا المتكررين.",
           synonym: "Repeated",
           antonym: "Rare",
+          examStem: "Choose the closest SYNONYM (same meaning) for: FREQUENT ➜ Repeated",
           hookAr: "Frequent = متكرر (Repeated)، مالهاش أي علاقة بـ Delayed (متأخر)!",
         },
         {
@@ -141,6 +146,7 @@
           exampleAr: "من فضلك حدّث تليفونك لأحدث نسخة من التطبيق.",
           synonym: "Current",
           antonym: "Outdated",
+          examStem: "Choose the closest SYNONYM (same meaning) for: LATEST ➜ Current",
           hookAr: "أشهر فخ في Concentrix! Latest = الأحدث (Current) زي Latest iPhone — مش متأخر!",
         },
         {
@@ -156,6 +162,7 @@
           exampleAr: "الناس بتتشتت بسهولة بإشعارات الموبايل وهي بتذاكر.",
           synonym: "Unfocused",
           antonym: "Focused",
+          examStem: "Select the most accurate word: \"Human beings get easily _____ by materialistic pleasures.\" ➜ distracted",
           hookAr: "شخص تركيزه متشدد بعيد = Distracted ⬅️ عكسها Focused.",
         },
         {
@@ -171,6 +178,7 @@
           exampleAr: "عمر موظف مجتهد ونشيط بيخلص كل مهمة بدري.",
           synonym: "Hard-working",
           antonym: "Lazy",
+          examStem: "Select the most accurate word: \"Monika is quite intelligent, but rather _____.\" ➜ lazy (NOT industrious!)",
           hookAr: "جاية من Industry (مصنع شغّال 24 ساعة) = مجتهد! ففي جملة 'intelligent, but ___' نحتاج العكس (lazy).",
         },
         {
@@ -186,6 +194,7 @@
           exampleAr: "الرسوم الإضافية كانت مخفية في ملاحظة غامضة في آخر الصفحة.",
           synonym: "Unclear",
           antonym: "Obvious",
+          examStem: "Choose the closest ANTONYM (opposite meaning) for: OBSCURE ➜ Clear / Obvious",
           hookAr: "حاجة في الضلمة ومش واضحة = Obscure ⬅️ عكسها Clear / Obvious.",
         },
         {
@@ -201,6 +210,7 @@
           exampleAr: "بعد التخفيض الكبير، مخزون المحل خلص تماماً.",
           synonym: "Exhausted",
           antonym: "Full",
+          examStem: "Choose the closest SYNONYM (same meaning) for: DEPLETED ➜ Exhausted",
           hookAr: "شبه Delete (خلص واتمسح) = مخزون أو طاقة مستنزفة (Exhausted).",
         },
         {
@@ -216,6 +226,7 @@
           exampleAr: "الاختبار يتكون من ستة أقسام بوقت محدد.",
           synonym: "Include",
           antonym: "Exclude",
+          examStem: "Choose the closest SYNONYM (same meaning) for: COMPRISE ➜ Include / Consist of",
           hookAr: "احفظها: comprises 6 sections (مفيش of بعدها!).",
         },
         {
@@ -231,30 +242,31 @@
           exampleAr: "الموظفين الشاطرين بيحلوا المشاكل بسرعة بدل ما يماطلوا.",
           synonym: "Delay",
           antonym: "Act promptly",
+          examStem: "Choose the closest ANTONYM (opposite meaning) for: PROCRASTINATE ➜ Act promptly",
           hookAr: "عادة 'بكرة هعملها' اسمها Procrastinate ⬅️ عكسها Act promptly (يتصرف فوراً).",
         },
       ],
       quiz: [
         {
-          id: "vq1", wordId: "v07_unanimous", type: "ANTONYM (المضاد)",
-          prompt: "Choose the closest ANTONYM (opposite) for: UNANIMOUS",
+          id: "vq1", wordId: "v07_unanimous", type: "ANTONYM (opposite meaning)",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: UNANIMOUS",
           options: ["Agreed", "Split", "United", "Total"], answer: 1,
           explainAr: "السؤال طالب ANTONYM (العكس)! Unanimous = بالإجماع، فالعكس هو Split (منقسم).",
         },
         {
-          id: "vq2", wordId: "v07_eminent", type: "ANTONYM (المضاد)",
-          prompt: "Choose the closest ANTONYM (opposite) for: EMINENT",
+          id: "vq2", wordId: "v07_eminent", type: "ANTONYM (opposite meaning)",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: EMINENT",
           options: ["Respected", "Famous", "Inferior", "Senior"], answer: 2,
           explainAr: "Eminent = مرموق وعالي المكانة ⬅️ فالعكس (Antonym) هو Inferior (أقل شأناً).",
         },
         {
-          id: "vq3", wordId: "v07_frequent", type: "SYNONYM (المرادف)",
+          id: "vq3", wordId: "v07_frequent", type: "SYNONYM (same meaning)",
           prompt: "Choose the closest SYNONYM (same meaning) for: FREQUENT",
           options: ["Delayed", "Repeated", "Rare", "Silent"], answer: 1,
           explainAr: "Frequent = متكرر كتير = Repeated (مش Delayed!).",
         },
         {
-          id: "vq4", wordId: "v07_latest", type: "SYNONYM (المرادف)",
+          id: "vq4", wordId: "v07_latest", type: "SYNONYM (same meaning)",
           prompt: "Choose the closest SYNONYM (same meaning) for: LATEST",
           options: ["Delayed", "Slowest", "Current", "Forgotten"], answer: 2,
           explainAr: "Latest = الأحدث / الحالي (Current) — أوعى تقع في فخ Delayed!",
@@ -284,8 +296,8 @@
           explainAr: "بند مخفي ومحدش شافه = غامض وغير واضح ⬅️ obscure.",
         },
         {
-          id: "vq9", wordId: "v07_depleted", type: "SYNONYM (المرادف)",
-          prompt: "Our stock was completely DEPLETED after the sale. Closest meaning:",
+          id: "vq9", wordId: "v07_depleted", type: "SYNONYM (same meaning)",
+          prompt: "Choose the closest SYNONYM (same meaning) for: DEPLETED",
           options: ["Restocked", "Exhausted", "Expanded", "Delayed"], answer: 1,
           explainAr: "Depleted = خلصان ومستنزف تماماً ⬅️ Exhausted.",
         },
@@ -296,8 +308,8 @@
           explainAr: "يتكون من / يشمل 4 وحدات ⬅️ comprises.",
         },
         {
-          id: "vq11", wordId: "v07_procrastinate", type: "ANTONYM (المضاد)",
-          prompt: "Choose the closest ANTONYM (opposite) for: PROCRASTINATE",
+          id: "vq11", wordId: "v07_procrastinate", type: "ANTONYM (opposite meaning)",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: PROCRASTINATE",
           options: ["Postpone", "Delay", "Act promptly", "Hesitate"], answer: 2,
           explainAr: "Procrastinate = يماطل ويأجّل ⬅️ فالعكس هو Act promptly (يتصرف فوراً).",
         },

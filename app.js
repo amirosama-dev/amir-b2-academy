@@ -801,14 +801,21 @@
 
               <div class="fc-compare-row">
                 <div class="fc-compare-cell syn">
-                  <div class="fc-compare-label" style="color:#6ee7b7;">SAME • المرادف</div>
+                  <div class="fc-compare-label" style="color:#6ee7b7;">= SYNONYM (same meaning)</div>
                   <div class="fc-compare-val">${escapeHtml(w.synonym)}</div>
                 </div>
                 <div class="fc-compare-cell ant">
-                  <div class="fc-compare-label" style="color:#fda4af;">OPPOSITE • المضاد</div>
+                  <div class="fc-compare-label" style="color:#fda4af;">≠ ANTONYM (opposite meaning)</div>
                   <div class="fc-compare-val">${escapeHtml(w.antonym)}</div>
                 </div>
               </div>
+
+              ${w.examStem ? `
+                <div class="fc-example-box" style="border-color:var(--border-gold); background:rgba(245,196,81,0.06);">
+                  <div style="font-size:0.72rem; font-weight:800; letter-spacing:0.6px; color:var(--gold); margin-bottom:4px;">🎯 EXAM QUESTION FORMAT</div>
+                  <div style="font-size:0.9rem; color:#fff; font-weight:700;">${escapeHtml(w.examStem)}</div>
+                </div>
+              ` : ""}
 
               <div class="fc-example-box">
                 <div class="fc-ex-en"><span class="eyebrow" style="margin-right:6px;">EN</span> "${highlightWord(w.exampleEn, w.word)}"</div>
@@ -1460,8 +1467,8 @@
               </div>
               <div class="ar" style="font-weight:700; color:#fff;">${escapeHtml(w.meaningAr)}</div>
               <div class="btn-row keep-inline">
-                <span class="pair-pill">SYN: ${escapeHtml(w.synonym || "")}</span>
-                <span class="pair-pill ant">ANT: ${escapeHtml(w.antonym || "")}</span>
+                <span class="pair-pill">= SYNONYM: ${escapeHtml(w.synonym || "")}</span>
+                <span class="pair-pill ant">≠ ANTONYM: ${escapeHtml(w.antonym || "")}</span>
               </div>
               <div class="bar-track"><div class="bar-fill" style="width:${Math.round(((w.mastery || 0) / 3) * 100)}%;"></div></div>
               <div class="btn-row keep-inline">
