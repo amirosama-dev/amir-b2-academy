@@ -1066,6 +1066,11 @@
             <div class="vs-box right">✅ ${escapeHtml(round.rightEx)}</div>
           </div>
           <div class="ar" style="font-size:0.92rem; color:#e4e4e7; background:var(--surface-2); padding:11px 14px; border-radius:10px;">💡 ${escapeHtml(round.explainAr)}</div>
+          ${round.deepBulletsAr && round.deepBulletsAr.length ? `
+            <div class="ar" style="margin-top:10px; display:flex; flex-direction:column; gap:7px;">
+              ${round.deepBulletsAr.map((b) => `<div style="font-size:0.86rem; color:#d4d4d8; background:rgba(245,196,81,0.06); border:1px solid rgba(245,196,81,0.2); padding:9px 12px; border-radius:10px;">${escapeHtml(b)}</div>`).join("")}
+            </div>
+          ` : ""}
         </div>
 
         <div class="btn-row space-between keep-inline" style="margin-bottom:10px;">
@@ -1093,7 +1098,21 @@
                   return `<button class="${cls}" ${answered ? "disabled" : ""} data-gq="${q.id}" data-oi="${oi}" data-rematch="${ui.grammarRematch ? "1" : "0"}">${String.fromCharCode(65 + oi)}. ${escapeHtml(opt)}</button>`;
                 }).join("")}
               </div>
-              ${answered ? `<div class="micro-fix ar ${rec.correct ? "ok" : "err"}">${rec.correct ? "✅ قناص!" : "❌ ركز:"} ${escapeHtml(q.explainAr)}</div>` : ""}
+              ${answered ? `
+                <div class="micro-fix ar ${rec.correct ? "ok" : "err"}">
+                  <div style="font-weight:800; margin-bottom:6px;">${rec.correct ? "✅ قناص! اختارت الصح — بص التفصيل الكامل للـ 4 اختيارات:" : "❌ وقعت في الفخ — بص ليه كل اختيار غلط وإيه الصح:"}</div>
+                  ${q.optionExplainsAr ? `
+                    <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
+                      ${q.optionExplainsAr.map((ex, ei) => `
+                        <div style="padding:7px 10px; border-radius:8px; font-size:0.85rem; background:${ei === q.answer ? "rgba(16,185,129,0.16)" : "rgba(0,0,0,0.28)"}; border:1px solid ${ei === q.answer ? "rgba(16,185,129,0.45)" : "rgba(255,255,255,0.08)"}; color:${ei === q.answer ? "#a7f3d0" : "#e4e4e7"};">
+                          <b>${String.fromCharCode(65 + ei)}.</b> ${escapeHtml(ex)}
+                        </div>
+                      `).join("")}
+                    </div>
+                  ` : `<div>${escapeHtml(q.explainAr)}</div>`}
+                  ${q.ruleTipAr ? `<div style="margin-top:8px; padding:8px 10px; border-radius:8px; background:rgba(245,196,81,0.1); border:1px solid rgba(245,196,81,0.3); color:#fde68a; font-size:0.85rem;">🎯 <b>${escapeHtml(q.ruleTipAr)}</b></div>` : ""}
+                </div>
+              ` : ""}
             </div>
           `;
         }).join("")}
