@@ -442,7 +442,7 @@ h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
 /* ---------- STEPPERS, FLASHCARD FLIPPER & PAIR-MATCH GAME ---------- */
 .set-pills {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 8px;
   margin-bottom: 14px;
 }

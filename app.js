@@ -21,7 +21,7 @@
   const DAYS = window.ACADEMY_DAYS;
 
   const STAGES = [
-    { key: "vocab", num: 1, icon: "📚", title: "Vocabulary Mastery", titleAr: "إتقان الكلمات (3 مجموعات × بطاقات + توصيل + اختبار)", whyAr: "الخطوة 1: نفهم ونثبت الـ 12 كلمة الأول قبل أي جرامر أو استماع." },
+    { key: "vocab", num: 1, icon: "📚", title: "Vocabulary Mastery", titleAr: "إتقان 6 كلمات يومياً (مجموعتين × 3 كلمات + توصيل + اختبار)", whyAr: "الخطوة 1: نفهم ونثبت الـ 6 كلمات الجدد بتركيز عالي 100%." },
     { key: "grammar", num: 2, icon: "⚙️", title: "Grammar Sniper", titleAr: "قناص الجرامر (4 جولات — قاعدة واحدة ⬅️ 3 فخاخ)", whyAr: "الخطوة 2: نثبت قواعد Concentrix و Day 06 عشان نلقط تركيب الجمل صح." },
     { key: "listening", num: 3, icon: "🎧", title: "Listening & 5s Memory", titleAr: "الاستماع وذاكرة الـ 5 ثواني + محادثة استنتاج", whyAr: "الخطوة 3: ندرب الودن والذاكرة بعد ما الكلمات والجرامر بقوا جاهزين في دماغك." },
     { key: "writing", num: 4, icon: "⌨️", title: "Timed Email & 30+ WPM", titleAr: "كتابة إيميل TP مؤقت بسرعة 30+ كلمة/دقيقة", whyAr: "الخطوة 4: نطبّق كل ده عملياً في كتابة احترافية سريعة بدون أخطاء." },
@@ -746,7 +746,7 @@
       const isDone = qDone === sq.length;
       return `
         <button class="set-pill ${ui.vocabSetIdx === idx ? "active" : ""} ${isDone ? "done" : ""}" data-vset="${idx}">
-          <div class="set-pill-title">${isDone ? "✓" : "0" + s.num} • Set ${s.num} (4 Words)</div>
+          <div class="set-pill-title">${isDone ? "✓" : "0" + s.num} • Set ${s.num} (${s.wordIds.length} Words)</div>
           <div class="set-pill-sub ar">${escapeHtml(s.titleAr)}</div>
         </button>
       `;
@@ -875,7 +875,7 @@
         </div>
         ${allMatched ? `
           <div class="micro-fix ok ar" style="max-width:680px; margin:16px auto; text-align:center;">
-            🔥 <b>عاش!</b> ثبتّت الـ 4 كلمات — يلا الاختبار السريع (4 أسئلة):
+            🔥 <b>عاش!</b> ثبتّت الـ ${setWords.length} كلمات — يلا الاختبار السريع (${setQuiz.length} أسئلة):
             <div style="margin-top:10px;"><button class="btn btn-gold" id="btn-after-match">ابدأ الاختبار السريع →</button></div>
           </div>
         ` : ""}
@@ -887,7 +887,7 @@
 
       bodyHtml = `
         <div class="ar muted" style="margin-bottom:12px;">
-          ${isRematch ? "🔥 صحّح الغلطات اللي وقعت فيها عشان تقفل المجموعة:" : `🎯 اختبار المجموعة ${activeSet.num} (4 أسئلة Concentrix):`}
+          ${isRematch ? "🔥 صحّح الغلطات اللي وقعت فيها عشان تقفل المجموعة:" : `🎯 اختبار المجموعة ${activeSet.num} (${setQuiz.length} أسئلة Concentrix):`}
         </div>
         ${list.map((q, idx) => {
           const rec = isRematch ? null : dState.vocabQuiz[q.id];
@@ -926,9 +926,9 @@
       <div class="card">
         <div class="set-pills">${setPillsHtml}</div>
         <div class="step-strip">
-          <button class="step-chip ${ui.vocabStep === "cards" ? "active" : ""} ${cardsSeenCount === 4 ? "done" : ""}" data-vstep="cards">1. البطاقات (${cardsSeenCount}/4)</button>
+          <button class="step-chip ${ui.vocabStep === "cards" ? "active" : ""} ${cardsSeenCount === setWords.length ? "done" : ""}" data-vstep="cards">1. البطاقات (${cardsSeenCount}/${setWords.length})</button>
           <button class="step-chip ${ui.vocabStep === "match" ? "active" : ""} ${matchDone ? "done" : ""}" data-vstep="match">2. لعبة التوصيل ${matchDone ? "✓" : "🎮"}</button>
-          <button class="step-chip ${ui.vocabStep === "quiz" ? "active" : ""} ${quizAnsweredCount === 4 ? "done" : ""}" data-vstep="quiz">3. الاختبار (${quizAnsweredCount}/4)</button>
+          <button class="step-chip ${ui.vocabStep === "quiz" ? "active" : ""} ${quizAnsweredCount === setQuiz.length ? "done" : ""}" data-vstep="quiz">3. الاختبار (${quizAnsweredCount}/${setQuiz.length})</button>
           ${setWrongIds.length > 0 ? `<button class="step-chip ${ui.vocabStep === "rematch" ? "active" : ""}" style="color:#fda4af;" data-vstep="rematch">🔥 تصحيح (${setWrongIds.length})</button>` : ""}
         </div>
         ${bodyHtml}
@@ -986,7 +986,7 @@
         if (ui.matchMatched[activeSet.id].length === setWords.length) {
           if (!dState.vocabMatchedSets.includes(activeSet.id)) dState.vocabMatchedSets.push(activeSet.id);
           scheduleSync(true);
-          showToast("🔥 4/4 صح!");
+          showToast(`🔥 ${setWords.length}/${setWords.length} صح!`);
         }
         renderFocusedStage();
       } else {
