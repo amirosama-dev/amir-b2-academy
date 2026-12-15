@@ -817,9 +817,12 @@
     let bodyHtml = "";
 
     if (ui.clinicStep === "listening") {
+      const introHtml = fm.tab1IntroAr || `🎧 <b>تصحيح أخطاء الاستماع بتاعة Day ${pad2(day.day - 1)} (مقاطع 4–5 ثواني بس!):</b> بدل ما تعيد ريكورد طويل، قصّينا ليك الـ 4 جمل اللي فيهم مفتاح الإجابة بالظبط — اسمع كل 5 ثواني ولقط الدليل!`;
+      const playLabel = fm.tab1PlayBtnAr || "🔊 اسمع المقطع (5 ثواني)";
+      const revealedLabel = fm.tab1RevealedLabel || "🗣️ Exact line";
       bodyHtml = `
         <div class="hook-box ar" style="margin-bottom:14px;">
-          🎧 <b>تصحيح أخطاء الاستماع بتاعة Day ${pad2(day.day - 1)} (مقاطع 4–5 ثواني بس!):</b> بدل ما تعيد ريكورد طويل، قصّينا ليك الـ 4 جمل اللي فيهم مفتاح الإجابة بالظبط — اسمع كل 5 ثواني ولقط الدليل!
+          ${introHtml}
         </div>
         ${lrList.map((item) => {
           const rec = dState.clinicListening[item.id];
@@ -828,7 +831,7 @@
             <div class="quiz-item ${answered ? (rec.correct ? "correct" : "wrong") : ""}">
               <div class="btn-row space-between keep-inline">
                 <span class="eyebrow gold">${escapeHtml(item.questionTag)}</span>
-                <button class="btn btn-gold btn-sm" data-cplay="${escapeHtml(item.audio)}">🔊 اسمع المقطع (5 ثواني)</button>
+                <button class="btn btn-gold btn-sm" data-cplay="${escapeHtml(item.audio)}">${escapeHtml(playLabel)}</button>
               </div>
               <div class="quiz-prompt ar" style="margin-top:10px;">${escapeHtml(item.prompt)}</div>
               <div class="options-grid" style="grid-template-columns:1fr;">
@@ -844,7 +847,7 @@
               ${answered ? `
                 <div class="micro-fix ${rec.correct ? "ok" : "err"}">
                   <div style="font-size:0.86rem; color:#fff; margin-bottom:6px;">
-                    <b>🗣️ Exact line:</b> "${escapeHtml(item.spokenLine)}"
+                    <b>${escapeHtml(revealedLabel)}:</b> "${escapeHtml(item.spokenLine)}"
                   </div>
                   <div style="font-size:0.84rem; color:var(--gold); font-weight:700; margin-bottom:6px;">
                     🔑 Key Clue: ${escapeHtml(item.cluePhrase)}
@@ -911,7 +914,7 @@
         ` : ""}
 
         <div class="btn-row space-between keep-inline" style="margin-bottom:10px;">
-          <h3 class="ar">${isRematch ? "🔥 صحّح الفخاخ اللي وقعت فيها:" : "⚡ اختبار قفل أخطاء Day 07 (5 فخاخ بـ X-Ray كامل):"}</h3>
+          <h3 class="ar">${isRematch ? "🔥 صحّح الفخاخ اللي وقعت فيها:" : `⚡ اختبار قفل أخطاء Day ${pad2(day.day - 1)} (${fqList.length} فخاخ بـ X-Ray كامل):`}</h3>
           ${fqWrongIds.length > 0 && !isRematch ? `<button class="btn btn-danger btn-sm" id="btn-clinic-rematch">🔥 صحّح الغلطات (${fqWrongIds.length})</button>` : ""}
         </div>
 
@@ -963,7 +966,7 @@
         <p class="ar muted" style="margin-bottom:14px;">${escapeHtml(fm.subtitleAr)}</p>
 
         <div class="step-strip">
-          <button class="step-chip ${ui.clinicStep === "listening" ? "active" : ""} ${lrDone >= lrList.length ? "done" : ""}" data-cstep="listening">1. 🎧 سمعي Day ${pad2(day.day - 1)} (${lrDone}/${lrList.length})</button>
+          <button class="step-chip ${ui.clinicStep === "listening" ? "active" : ""} ${lrDone >= lrList.length ? "done" : ""}" data-cstep="listening">${escapeHtml(fm.tab1LabelAr || `1. 🎧 سمعي Day ${pad2(day.day - 1)}`)} (${lrDone}/${lrList.length})</button>
           <button class="step-chip ${ui.clinicStep === "pron" ? "active" : ""} ${prDone >= prList.length ? "done" : ""}" data-cstep="pron">2. 🗣️ نطق قصير (${prDone}/${prList.length})</button>
           <button class="step-chip ${ui.clinicStep === "quiz" ? "active" : ""} ${fqDone >= fqList.length ? "done" : ""}" data-cstep="quiz">3. ⚡ اختبار وإيميل (${fqDone}/${fqList.length})</button>
           ${fqWrongIds.length > 0 ? `<button class="step-chip ${ui.clinicStep === "rematch" ? "active" : ""}" style="color:#fda4af;" data-cstep="rematch">🔥 تصحيح (${fqWrongIds.length})</button>` : ""}

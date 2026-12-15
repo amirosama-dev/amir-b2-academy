@@ -9,8 +9,9 @@
 
   const NUMBER_MAP = {
     "24": "twenty four", "twenty-four": "twenty four", "30": "thirty",
-    "25": "twenty five", "35": "thirty five",
+    "25": "twenty five", "35": "thirty five", "5": "five",
     "7740": "7740", "mp-7740": "mp 7740", "3092": "3092", "nv-3092": "nv 3092",
+    "4821": "4821", "sb-4821": "sb 4821",
     "wi-fi": "wifi", "e-mail": "email",
   };
 
@@ -37,9 +38,12 @@
     { rx: /\bcustomer\s+angry\b/, msg: "الصفة قبل الاسم في الإنجليزي ('angry customer')." },
     { rx: /\babout\s+you\s+(account|accoumt|plan|order|card|upgrade|router|details)\b/, msg: "اكتب 'your account / your plan' (ضمير ملكية your مش you!)." },
     { rx: /\bduring\s+(the\s+)?(driver|customer|i|you|we|he|she|they)\s+(is|are|was|were|come|comes|check|wait)\b/, msg: "استخدم 'While' قبل الجملة الكاملة (فاعل + فعل)، أما 'During' فقبل الاسم فقط!" },
+    { rx: /\b(the|your)\s+(router|package|parcel|card|order|replacement|item)\s+delivered\b/, msg: "استخدم المبني للمجهول للتوصيل: 'will be delivered' أو 'was delivered' (مش 'router delivered'!)." },
+    { rx: /\bwill\s+(delivered|refunded|shipped|sent|updated)\b/, msg: "نسيت كلمة 'be' في المبني للمجهول: اكتب 'will BE delivered / will BE refunded'." },
+    { rx: /\bevery\s+(details|customers|orders|days|items)\b/, msg: "بعد 'every' الاسم دايماً مفرد بدون s ('every detail / every customer')." },
   ];
 
-  const COMMON_TYPO_RX = /\b(accoumt|berifed|verifed|recieved|deliverd|updatesand|tomorow|tommorrow|adress|custommer|suport|upgrage|mondey|detailes|confirmmed|unlokced|routre|activaton)\b/gi;
+  const COMMON_TYPO_RX = /\b(accoumt|berifed|verifed|recieved|deliverd|updatesand|tomorow|tommorrow|adress|custommer|suport|upgrage|mondey|detailes|confirmmed|unlokced|routre|activaton|contaction|upgrad|alreadt|confrim|mnday|pakage|replacment|investigaton|corier)\b/gi;
 
   function normalizeText(raw) {
     let s = String(raw || "").toLowerCase().replace(/[’‘`]/g, "'");
