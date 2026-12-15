@@ -1702,22 +1702,29 @@
           ui.writingLeftSec--;
           $("wr-timer").textContent = fmt(Math.max(0, ui.writingLeftSec));
           refreshWpm();
-          if (ui.writingLeftSec <= 0) submitWriting();
+          if (ui.writingLeftSec <= 0) submitWriting(true);
         }, 1000);
       }
       refreshWpm();
     });
-    function submitWriting() {
+    function submitWriting(fromTimeout) {
       stopWritingTimer();
       const raw = ta.value.trim();
       if (!raw) { showToast("اكتب الإيميل الأول!"); return; }
-      const activeSec = ui.writingFirstKeyMs ? Math.max(12, (Date.now() - ui.writingFirstKeyMs) / 1000) : 90;
-      dState.writing = window.AcademyGrader.gradeEmailAndTyping(task, raw, activeSec, ui.writingPasteAttempts);
+      const fullSec = task.durationSec || 240;
+      const activeSec = fromTimeout
+        ? fullSec
+        : ui.writingFirstKeyMs
+          ? Math.max(15, (Date.now() - ui.writingFirstKeyMs) / 1000)
+          : (dState.writing && dState.writing.elapsedSec ? dState.writing.elapsedSec : fullSec);
+      const res = window.AcademyGrader.gradeEmailAndTyping(task, raw, activeSec, ui.writingPasteAttempts);
+      res.elapsedSec = Math.round(activeSec);
+      dState.writing = res;
       scheduleSync(true);
       showToast(`✅ ${dState.writing.score}% (${dState.writing.wpm} WPM) — Stage ${nextStageNum} Unlocked!`);
       renderFocusedStage();
     }
-    $("btn-wr-submit").addEventListener("click", submitWriting);
+    $("btn-wr-submit").addEventListener("click", () => submitWriting(false));
     $("btn-wr-reset").addEventListener("click", () => {
       stopWritingTimer(); ta.value = ""; ui.writingLeftSec = task.durationSec || 240; ui.writingFirstKeyMs = 0; ui.writingPasteAttempts = 0;
       $("wr-timer").textContent = fmt(ui.writingLeftSec); $("wr-wpm").textContent = "0 WPM"; $("wr-words").textContent = "0";
