@@ -1,0 +1,763 @@
+/* ============================================================================
+   DAY 10 — PHASE 2: TRIPLE BUG CURE (B1/B3/B4) + 1-BEAT -ED + HACKED ACCOUNT
+   Stage 1 (Pre-Day 10 Clinic):
+     1) 60s Spaced-Repetition Flashback of Day 08-09 Heavy Words (Lock CONCISE & OBSCURE!)
+     2) 5 Ultra-Short 4s Pronunciation Clips (1-beat -ed, exact/offer/shipping,
+        de-LIV-erd/missing/courier/every detail, retrieve/investigation, Free Talk fixes)
+     3) Day 09 Email X-Ray (+ 45-Word Speed Skeleton for 30+ WPM!) + 5 Surgical Traps
+   Stages 2-6 (Unlock automatically once Stage 1 is complete!):
+     Vocab (3 Official Concentrix New + 3 Lock-In) -> Grammar (Past Cont/3rd Cond +
+     Prepositions/Reflexives) -> 2-Speed Listening (ApexBank Security) ->
+     TP Email Sprint -> Speaking (Live Roleplay — NO reading V2! + 10s Silent Rule!)
+   ============================================================================ */
+
+(function (global) {
+  "use strict";
+
+  global.ACADEMY_DAYS = global.ACADEMY_DAYS || {};
+
+  global.ACADEMY_DAYS[10] = {
+    day: 10,
+    phase: 2,
+    badge: "PHASE 2 • DAY 10",
+    title: "Triple Bug Cure (B1/B3/B4) + 1-Beat -ed & Urgent Security Call",
+    subtitleAr: "أولاً: عيادة ما قبل Day 10 — إنعاش سريع لكلمات Day 08–09 (خصوصاً CONCISE و OBSCURE) + 5 مقاطع نطق 4 ثواني لقفل الـ -ed و exact/offer/delivered + هيكل سرعة الإيميل 30+ WPM، وبعدها يفتحلك Day 10 تلقائياً!",
+    estimatedMin: "25–35 min (Silent) + Voice Tasks",
+    targetsAr: [
+      "قفل 3 أخطاء كاملة إلى ✅ CURED (3/3) في يوم واحد: B1 (be+verb) • B3 (الماضي و should have) • B4 (حرف P في Prefer)!",
+      "قفل الـ -ed بمقطع واحد ناعم (FAYST / YOOZD / WERKT / im-PROOVD / re-LAKST) + offer (F) / exact / shipping / delivered (L)",
+      "3 كلمات Concentrix جداد (DISASTROUS, EFFICIENT, INDUSTRIOUS) + تثبيت نهائي لـ CONCISE, OBSCURE, AUDACIOUS",
+      "كسر عادة قراءة سكريبت V2 في V1 (رد لايف على العميلة!) + رفع سرعة الإيميل من 14 لـ 25–30+ WPM بهيكل الـ 45 كلمة",
+    ],
+
+    // ---------------- STAGE 1: PRE-DAY 10 CLINIC (VOCAB FLASHBACK + 4s CLIPS + X-RAY) ----------------
+    fixMistakes: {
+      title: "Pre-Day 10 Clinic: 60s Vocab Flashback + Day 09 Fixes",
+      subtitleAr: "بعد الرقم القياسي في الكلام الحر (74/100!) والاستماع (4/4 يومين ورا بعض!)، دي عيادة جراحية قصيرة بتثبّتلك كلمات Day 08–09 + بتقفل الـ 5 أخطاء اللي لسه مفتوحة من Day 09!",
+      tab1LabelAr: "1. 🔁 إنعاش كلمات 08–09",
+      tab1IntroAr: "🔁 <b>إنعاش 60 ثانية لكلمات Day 08–09:</b> بدأنا بأكتر كلمتين وقعوا امبارح (<b>CONCISE</b> و <b>OBSCURE</b>) عشان يثبتوا 100% النهاردة ومايتنسوش تاني أبداً!",
+      tab1PlayBtnAr: "🔊 اسمع الكلمة",
+      tab1RevealedLabel: "💡 Example",
+
+      // Tab 1: Spaced-Repetition Flashback of 6 Heavy Words from Days 08-09!
+      listeningRescue: [
+        {
+          id: "d10fb1",
+          num: 1,
+          questionTag: "FLASHBACK 1/6 • DAY 09 MISSED WORD!",
+          audio: "audio/day10/vocab/concise.mp3",
+          spokenLine: "Please send a concise email confirming the card replacement date.",
+          cluePhrase: "CONCISE = Brief / Short & Clear (NOT Wordy!)",
+          prompt: "Choose the closest SYNONYM (same meaning) for: CONCISE",
+          options: [
+            "Wordy (طويل ورغي كتير)",
+            "Brief (مختصر ومفيد)",
+            "Confusing (مُلخبط)",
+          ],
+          answer: 1,
+          earTipAr: "امبارح اخترت عكسها بالغلط! ركّز: CONCISE = مختصر ومفيد = BRIEF (أما Wordy دي العكس = رغي وطويل!).",
+        },
+        {
+          id: "d10fb2",
+          num: 2,
+          questionTag: "FLASHBACK 2/6 • DAY 09 MISSED WORD!",
+          audio: "audio/day10/vocab/obscure.mp3",
+          spokenLine: "The bank message showed an obscure error code with no clear reason.",
+          cluePhrase: "OBSCURE = Unclear • ANTONYM (العكس) = Obvious!",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: OBSCURE",
+          options: [
+            "Unclear (غامض — ده نفس المعنى!)",
+            "Hidden (مخفي — ده نفس المعنى!)",
+            "Obvious (واضح زي الشمس — العكس!)",
+          ],
+          answer: 2,
+          earTipAr: "اقرأ كلمة ANTONYM (العكس) قبل ما تختار! OBSCURE معناها غامض (Unclear) ⬅️ يبقى عكسها OBVIOUS (واضح)!",
+        },
+        {
+          id: "d10fb3",
+          num: 3,
+          questionTag: "FLASHBACK 3/6 • DAY 09 LOCK-IN",
+          audio: "audio/day10/vocab/audacious.mp3",
+          spokenLine: "Starting a new career in a second language is an audacious goal.",
+          cluePhrase: "AUDACIOUS = Bold / Daring • ANTONYM = Cowardly",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: AUDACIOUS",
+          options: [
+            "Cowardly (جبان)",
+            "Bold (جريء)",
+            "Brave (شجاع)",
+          ],
+          answer: 0,
+          earTipAr: "عاش قفلتها امبارح! AUDACIOUS = جريء ومغامر ⬅️ عكسها في Concentrix دايماً COWARDLY (جبان)!",
+        },
+        {
+          id: "d10fb4",
+          num: 4,
+          questionTag: "FLASHBACK 4/6 • DAY 09 LOCK-IN",
+          audio: "audio/day10/vocab/ambiguous.mp3",
+          spokenLine: "Never use ambiguous wording when explaining security policies.",
+          cluePhrase: "AMBIGUOUS = Unclear / Two Meanings • ANTONYM = Clear",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: AMBIGUOUS",
+          options: [
+            "Unclear (غير واضح)",
+            "Clear (واضح ومحدد)",
+            "Obscure (غامض)",
+          ],
+          answer: 1,
+          earTipAr: "AMBIGUOUS = غامض ويحتمل معنيين ⬅️ عكسها CLEAR (واضح ومحدد)!",
+        },
+        {
+          id: "d10fb5",
+          num: 5,
+          questionTag: "FLASHBACK 5/6 • DAY 08–09 MASTERED",
+          audio: "audio/day10/vocab/comprise.mp3",
+          spokenLine: "Our security checklist comprises three quick verification steps.",
+          cluePhrase: "COMPRISE = Include / Consist of",
+          prompt: "Choose the closest SYNONYM (same meaning) for: COMPRISE",
+          options: [
+            "Exclude (يستبعد)",
+            "Include (يشمل / يتكون من)",
+            "Cancel (يلغي)",
+          ],
+          answer: 1,
+          earTipAr: "تأكيد نهائي! COMPRISE = يشمل / يتكون من = INCLUDE!",
+        },
+        {
+          id: "d10fb6",
+          num: 6,
+          questionTag: "FLASHBACK 6/6 • DAY 07–09 MASTERED",
+          audio: "audio/day10/vocab/eminent.mp3",
+          spokenLine: "An eminent cybersecurity director led our fraud training workshop.",
+          cluePhrase: "EMINENT = Famous & Respected • ANTONYM = Inferior",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: EMINENT",
+          options: [
+            "Respected (محترم)",
+            "Inferior (أقل شأناً)",
+            "Famous (مشهور)",
+          ],
+          answer: 1,
+          earTipAr: "تأكيد نهائي! EMINENT = بارز وعالي المكانة ⬅️ عكسها INFERIOR!",
+        },
+      ],
+
+      // Tab 2: 5 Ultra-Short 4s Pronunciation Clips (Surgical Fixes from Day 09 Voices!)
+      pronDrills: [
+        {
+          id: "d10pr1",
+          tag: "PRIORITY #1 • 4 SEC CLIP (B6)",
+          title: "1-Beat -ed Snap (FAYST • YOOZD • WERKT • im-PROOVD • re-LAKST)",
+          wrongText: "face-id / use-id / work-id / im-PROOV-id / relax-id (2 beats!)",
+          rightText: "I FACED (FAYST) the issue, USED (YOOZD) the tool, WORKED (WERKT) hard, IMPROVED (im-PROOVD) fast, and RELAXED (re-LAKST).",
+          audio: "audio/day10/clinic/d10_pron_ed.mp3",
+          tipAr: "امبارح قفلت stopped (STOPT) مقطع واحد مرتين! طبّق نفس القفلة السريعة على الـ 5 دول النهاردة (مفيش صوت 'إد' إلا بعد T أو D بس!).",
+        },
+        {
+          id: "d10pr2",
+          tag: "SOUND FIX #2 • 4 SEC CLIP",
+          title: "exact (ig-ZAKT ≠ excited!) • offer (F) • shipping (SH)",
+          wrongText: "excited address / OVER a refund / express CHEEPING",
+          rightText: "We OFFER (F) express SHIPPING (SH) directly to your EXACT (ig-ZAKT) address.",
+          audio: "audio/day10/clinic/d10_pron_exact_offer.mp3",
+          tipAr: "3 أخطاء اتكرروا في V1 و V2: exact = الدقيق (ig-ZAKT مش excited!) • offer = F نضيفة (مش over) • shipping = SH (ش) مش CH (تش)!",
+        },
+        {
+          id: "d10pr3",
+          tag: "SOUND FIX #3 • 4 SEC CLIP",
+          title: "de-LIV-erd (L) • missing (MIS-ing) • courier • every detail",
+          wrongText: "de-RIV-erd / MASS-ing / current photo / every details",
+          rightText: "The COURIER (KOO-ree-er) found your MISSING (MIS-ing) parcel, checked EVERY DETAIL, and DELIVERED (L) it.",
+          audio: "audio/day10/clinic/d10_pron_deliv_courier.mp3",
+          tipAr: "missing بالكسر (MIS-ing مش MASS-ing) • courier (KOO-ree-er المندوب، مش current!) • every detail مفرد • delivered بالـ L!",
+        },
+        {
+          id: "d10pr4",
+          tag: "SOUND FIX #4 • 4 SEC CLIP",
+          title: "for one moment • in-ves-ti-GAY-shun • re-TREEV",
+          wrongText: "for A one moment / ins-ti-GAY-shun / re-teev",
+          rightText: "Please hold FOR ONE MOMENT while we open an INVESTIGATION (in-ves-ti-GAY-shun) to RETRIEVE (re-TREEV) it.",
+          audio: "audio/day10/clinic/d10_pron_retrieve_inv.mp3",
+          tipAr: "مفيش a قبل one (for one moment)، واظهر المقطع ves في in-VES-ti-GAY-shun وحرف R في re-TREEV!",
+        },
+        {
+          id: "d10pr5",
+          tag: "FREE TALK UPGRADE #5 • 5 SEC CLIP",
+          title: "had KNOWN earlier • BY MYSELF • similar TO",
+          wrongText: "if I had know early / by self / for myself / similar of bread of pizza",
+          rightText: "If I HAD KNOWN EARLIER, I would have gone BY MYSELF. The bread is SIMILAR TO pizza dough.",
+          audio: "audio/day10/clinic/d10_pron_freetalk.mp3",
+          tipAr: "الـ 3 لمسات دول مع 1-beat -ed هما بالظبط الـ 6 درجات اللي هينقلوا كلامك الحر من 74 لـ 80+ (Solid B2)!",
+        },
+      ],
+
+      // Day 09 Email Before/After X-Ray + 45-Word Speed Skeleton (14 WPM -> 30+ WPM!)
+      emailXray: {
+        headingAr: "إيميل Day 09 طلع لـ 65/100 (+5 درجات!) — ودول السرين اللي هيطيروك لـ 30+ WPM و 90/100:",
+        wrongSnippet: "Thank you for contactiom SwiftBox ... We talk about your order ... urgent couirer investigatuin with deliver ... tomorrow at Morning. Thank you for contaction ... Best regards, Amir osama",
+        rightSnippet: "Dear Tarek, Thank you for contacting SwiftBox Delivery Support today. I sincerely apologize for your missing order (#SB-4821). I have opened an urgent courier investigation with our delivery team. If it is not retrieved by 5 PM today, a free replacement will be delivered tomorrow morning. Please reply if you need further assistance. Best regards, Amir Osama",
+        bulletsAr: [
+          "✅ مكاسب حقيقية في Day 09: استخدمت 'will be delivered' (Passive صح!) + 'Best regards' + 'your' + '5 PM' ممتاز!",
+          "❌ أخطاء إملائية + تعبيرين صغيرين: contacting (كتبتها contactiom/contaction مرتين!) • courier • investigation • 'with our delivery team' (مش with deliver) • 'tomorrow morning' (بدون at!).",
+          "⚡ سرّ سرعة الـ 30+ WPM (عشان تطلع من 14 لـ 30 WPM جوه الـ 4 دقايق): احفظ هيكل الـ 45 كلمة الجاهز ده صمّ واكتبه في أول 60 ثانية في أي إيميل TP: [Dear Name, Thank you for contacting ___ Support today. I sincerely apologize for the inconvenience with ___. I am writing to confirm that ___. Please reply to this email if you need any further assistance. Best regards, Amir Osama] — بعدها تملى سطرين بس في النص وتقفل 75 كلمة في دقيقتين ونص!",
+        ],
+      },
+
+      // Tab 3: 5 Surgical Fix Traps (ALL with full A/B/C/D X-Ray!)
+      quiz: [
+        {
+          id: "fm10_1",
+          tag: "TRAP 1 • PASSIVE FUTURE + TOMORROW MORNING (DAY 09 MISSED)",
+          prompt: "Choose the 100% correct Call Center email sentence:",
+          options: [
+            "Your replacement card will delivered to your exact address tomorrow at morning.",
+            "Your replacement card will be delivered to your exact address tomorrow morning.",
+            "Your replacement card will be deliver to your exact address tomorrow morning.",
+            "Your replacement card delivered to your exact address tomorrow morning.",
+          ],
+          answer: 1,
+          optionExplainsAr: [
+            "❌ غلطين: نسيت 'be' بعد will (will BE delivered)، وحطيت 'at' قبل morning (الصح tomorrow morning بدون at!).",
+            "✅ صح 100%! مستقبل مبني للمجهول مثالي (will be delivered) + tomorrow morning بدون حرف جر!",
+            "❌ غلط: بعد 'will be' لازم التصريف التالت (delivered) مش المصدر (deliver)!",
+            "❌ غلط: كده ماضي مبني للمعلوم وكمان مع 'tomorrow' (مستقبل)!",
+          ],
+          ruleTipAr: "لقطة فورية: will BE + V3 (will be delivered / will be refunded) + tomorrow morning / Monday morning (بدون at!).",
+        },
+        {
+          id: "fm10_2",
+          tag: "TRAP 2 • MAKE MISTAKES / DO ANYTHING / IS SLEEPING (DAY 09 MISSED)",
+          prompt: "Choose the sentence with ZERO errors:",
+          options: [
+            "I try not to do mistakes while my family are sleep.",
+            "I try not to make mistakes while my family are sleep.",
+            "I try not to make mistakes while my family is sleeping.",
+            "I try not to do mistakes while my family is sleeping.",
+          ],
+          answer: 2,
+          optionExplainsAr: [
+            "❌ غلطين: الأخطاء بتاخد MAKE (make mistakes)، و 'are sleep' تركيب غلط (لازم is sleeping)!",
+            "❌ صلّحت 'make mistakes' ✅ بس لسه 'are sleep' غلط ❌ (ممنوع be + فعل مجرد!).",
+            "✅ صح 100%! 'make mistakes' ✅ + 'my family is sleeping' ✅ = جملة B2 نضيفة!",
+            "❌ صلّحت 'is sleeping' ✅ بس الأخطاء بتاخد MAKE مش DO!",
+          ],
+          ruleTipAr: "قفلناهم للأبد: DO anything / DO my work | MAKE mistakes / MAKE a decision | my family IS SLEEPING!",
+        },
+        {
+          id: "fm10_3",
+          tag: "TRAP 3 • WHEN I WAS + -ING • LATER • BY MYSELF (V3 & V4 FIX)",
+          prompt: "Fix Amir's real Free Talk sentences from Day 09:",
+          options: [
+            "When I learning English, I stopped, and lately I walked for myself.",
+            "When I was learning English, I stopped, and later I studied by myself.",
+            "When I was learning English, I stopped, and lately I studied by self.",
+            "When I learning English, I stopped, and later I studied by myself.",
+          ],
+          answer: 1,
+          optionExplainsAr: [
+            "❌ 3 غلطات: ناقص was (was learning)، lately معناها 'مؤخراً' مش 'بعد كده' (later)، و 'for myself' غلط (الصح by myself)!",
+            "✅ صح 100%! 'When I was learning' (ماضي مستمر كامل!) + 'later' (بعد كده) + 'by myself' (لوحدي)!",
+            "❌ غلطين: 'lately' بدل 'later'، و 'by self' ناقصة my (لازم by myself)!",
+            "❌ نسيت 'was' قبل 'learning' — ممنوع 'I learning' بدون am/was!",
+          ],
+          ruleTipAr: "3 مفاتيح ذهبية في الكلام الحر: when I WAS learning • LATER (بعد كده) • BY MYSELF (لوحدي — أبداً مش by self أو for myself!).",
+        },
+        {
+          id: "fm10_4",
+          tag: "TRAP 4 • THIRD CONDITIONAL C1 UPGRADE (V3 FIX)",
+          prompt: "Upgrade Amir's awesome V3 conditional sentence to 100% C1 accuracy:",
+          options: [
+            "If I had know about this tool early, my level would have improved much faster.",
+            "If I had known about this tool earlier, my level would have improved much faster.",
+            "If I knew about this tool earlier, my level would have improved much faster.",
+            "If I had known about this tool earlier, my level would improve much faster yesterday.",
+          ],
+          answer: 1,
+          optionExplainsAr: [
+            "❌ غلطين خفاف: بعد 'had' لازم التصريف التالت (known مش know!)، وبنقول 'earlier' (بدري أكتر) مش 'early'!",
+            "✅ صح 100% (مستوى C1!): If I had KNOWN ... earlier, my level would have IMPROVED much faster!",
+            "❌ خلطت الحالة التانية ('knew') مع نتيجة الحالة التالتة ('would have improved')!",
+            "❌ طالما بتتكلم عن الماضي ('yesterday') لازم 'would HAVE improved' مش 'would improve'!",
+          ],
+          ruleTipAr: "معادلة الندم على الماضي (C1): If I had + V3 (known / checked / started) earlier, ... would have + V3!",
+        },
+        {
+          id: "fm10_5",
+          tag: "TRAP 5 • SIMILAR TO • LANDMARKS IN • LIKE TO BUY (V4 FIX)",
+          prompt: "Fix Amir's Alexandria Free Talk description cleanly:",
+          options: [
+            "I like buy bread similar of pizza in the capital at Alexandria.",
+            "I like to buy food, and the bread is similar to pizza dough. I also visit Qaitbay Citadel in Alexandria.",
+            "I like to buy food, and Alexandria making bread similar of pizza dough.",
+            "I like buying food, and the bread is similar with pizza dough at Alexandria.",
+          ],
+          answer: 1,
+          optionExplainsAr: [
+            "❌ 4 غلطات: ناقص 'to' (like to buy)، 'similar of' (الصح similar TO)، 'capital' معناها عاصمة مش قلعة (Citadel)، و 'at Alexandria' (المدن تاخد IN!).",
+            "✅ صح 100%! 'like to buy' + 'similar TO' + 'Qaitbay Citadel IN Alexandria' — كلام سياحي نيتف B2+!",
+            "❌ غلطين: 'Alexandria making' ناقصة فاعل وفعل (In Alexandria, they make...) + 'similar of' غلط!",
+            "❌ غلطين: 'similar with' غلط (الصح similar TO!) + المدن بتاخد 'in Alexandria' مش 'at'!",
+          ],
+          ruleTipAr: "لقطة فورية: similar TO (شبيه بـ) • IN + مدينة (in Alexandria / in Cairo) • like TO + فعل • القلعة = Citadel!",
+        },
+      ],
+    },
+
+    // ---------------- STAGE 2: VOCABULARY (3 OFFICIAL CONCENTRIX NEW + 3 LOCK-IN) ----------------
+    vocab: {
+      sets: [
+        {
+          id: "d10_set1",
+          num: 1,
+          title: "Set 1: 3 Official Concentrix B2/C1 Words",
+          titleAr: "المجموعة 1 (جديد من بنك Concentrix): DISASTROUS • EFFICIENT • INDUSTRIOUS",
+          wordIds: ["v10_disastrous", "v10_efficient", "v10_industrious"],
+          quizIds: ["v10q1", "v10q2", "v10q3"],
+        },
+        {
+          id: "d10_set2",
+          num: 2,
+          title: "Set 2: Final Lock-In (Day 09 Missed + Reinforce)",
+          titleAr: "المجموعة 2 (تثبيت نهائي): CONCISE • OBSCURE • AUDACIOUS",
+          wordIds: ["v10_concise", "v10_obscure", "v10_audacious"],
+          quizIds: ["v10q4", "v10q5", "v10q6"],
+        },
+      ],
+      words: [
+        {
+          id: "v10_disastrous",
+          word: "DISASTROUS",
+          phonetic: "di-ZAS-trus",
+          pos: "Adjective",
+          audio: "audio/day10/vocab/disastrous.mp3",
+          shortAr: "كارثي / مُدمِّر",
+          meaningAr: "نتيجة أو موقف كارثي بيسبب ضرر أو فشل كبير جداً (جاية من كلمة Disaster = كارثة)",
+          meaningEn: "Causing great damage, failure, or terrible consequences.",
+          exampleEn: "Ignoring a hacked account alert would have been disastrous.",
+          exampleAr: "تجاهل تنبيه اختراق الحساب كان هيكون كارثي.",
+          synonym: "Catastrophic",
+          antonym: "Successful",
+          examStem: "CONTEXT (Concentrix Real Q): The consequences of growing materialism in the modern age will be ________. ➜ disastrous",
+          hookAr: "جاية من Disaster (كارثة) ⬅️ DISASTROUS = كارثي (Catastrophic)! سؤال حقيقي موجود في امتحان Concentrix!",
+        },
+        {
+          id: "v10_efficient",
+          word: "EFFICIENT",
+          phonetic: "ih-FISH-unt",
+          pos: "Adjective",
+          audio: "audio/day10/vocab/efficient.mp3",
+          shortAr: "كفء / مُنجِز بدقة وسرعة",
+          meaningAr: "شخص أو نظام بيخلّص الشغل بنجاح وبأقل وقت ومجهود من غير هدر",
+          meaningEn: "Working in a well-organized way without wasting time or effort.",
+          exampleEn: "He completed the project successfully before the deadline; he is very efficient.",
+          exampleAr: "خلّص المشروع بنجاح قبل المعاد النهائي؛ هو شخص كفء جداً.",
+          synonym: "Productive",
+          antonym: "Wasteful",
+          examStem: "CONTEXT (Concentrix Real Q): He completed the project successfully before the deadline. He is very ________. ➜ efficient",
+          hookAr: "سؤال حقيقي من بنك Concentrix! أول ما تشوف 'completed before the deadline' اختار EFFICIENT (مش sharp ولا shrewd)!",
+        },
+        {
+          id: "v10_industrious",
+          word: "INDUSTRIOUS",
+          phonetic: "in-DUS-tree-us",
+          pos: "Adjective",
+          audio: "audio/day10/vocab/industrious.mp3",
+          shortAr: "مجتهد وشغّال بجد",
+          meaningAr: "شخص نشيط ومجتهد في شغله ودايماً بيبذل مجهود (عكس Lazy = كسول!)",
+          meaningEn: "Diligent, hardworking, and consistently putting in strong effort.",
+          exampleEn: "An industrious agent double-checks every detail before closing a call.",
+          exampleAr: "الموظف المجتهد بيراجع كل تفصيلة مرتين قبل ما يقفل المكالمة.",
+          synonym: "Hardworking",
+          antonym: "Lazy",
+          examStem: "Choose the closest ANTONYM (opposite meaning) for: INDUSTRIOUS ➜ Lazy",
+          hookAr: "خدعة Concentrix: كلمة 'but' في الامتحان بتعكس الصفة! (intelligent BUT lazy) ⬅️ عكس Lazy هو INDUSTRIOUS (مجتهد = Hardworking / Diligent)!",
+        },
+        {
+          id: "v10_concise",
+          word: "CONCISE",
+          phonetic: "kun-SYS",
+          pos: "Adjective",
+          audio: "audio/day10/vocab/concise.mp3",
+          shortAr: "مختصر ومفيد",
+          meaningAr: "تثبيت نهائي من Day 09: كلام أو إيميل قصير وواضح من غير حشو (عكس Wordy!)",
+          meaningEn: "Giving clear information in very few words.",
+          exampleEn: "Please send a concise email confirming the card replacement date.",
+          exampleAr: "من فضلك ابعت إيميل مختصر ومفيد يأكد معاد استبدال الكارت.",
+          synonym: "Brief",
+          antonym: "Wordy",
+          examStem: "Choose the closest SYNONYM (same meaning) for: CONCISE ➜ Brief",
+          hookAr: "قفلها 100% النهاردة! CONCISE = BRIEF (مختصر ومفيد) — وعكسها Wordy (رغي كتير)!",
+        },
+        {
+          id: "v10_obscure",
+          word: "OBSCURE",
+          phonetic: "ub-SKYOOR",
+          pos: "Adjective",
+          audio: "audio/day10/vocab/obscure.mp3",
+          shortAr: "غامض / غير واضح",
+          meaningAr: "تثبيت نهائي من Day 09: حاجة غامضة وصعب تتفهم (عكس Obvious!)",
+          meaningEn: "Unclear, hidden, or difficult to understand.",
+          exampleEn: "The bank message showed an obscure error code with no clear reason.",
+          exampleAr: "رسالة البنك طلّعت كود خطأ غامض بدون سبب واضح.",
+          synonym: "Unclear",
+          antonym: "Obvious",
+          examStem: "Choose the closest ANTONYM (opposite meaning) for: OBSCURE ➜ Obvious",
+          hookAr: "قفلها 100% النهاردة! OBSCURE = غامض ⬅️ وعكسها (Antonym) هو OBVIOUS (واضح)!",
+        },
+        {
+          id: "v10_audacious",
+          word: "AUDACIOUS",
+          phonetic: "aw-DAY-shus",
+          pos: "Adjective",
+          audio: "audio/day10/vocab/audacious.mp3",
+          shortAr: "جريء ومغامر",
+          meaningAr: "تثبيت نهائي من Day 09: قرار أو شخص جريء وشجاع (عكس Cowardly!)",
+          meaningEn: "Bold and willing to take daring risks.",
+          exampleEn: "Starting a new career in a second language is an audacious goal.",
+          exampleAr: "إنك تبدأ مسار مهني جديد بلغة تانية ده هدف جريء ومغامر.",
+          synonym: "Bold",
+          antonym: "Cowardly",
+          examStem: "Choose the closest ANTONYM (opposite meaning) for: AUDACIOUS ➜ Cowardly",
+          hookAr: "AUDACIOUS = Bold ⬅️ عكسها في Concentrix دايماً COWARDLY (جبان)!",
+        },
+      ],
+      quiz: [
+        {
+          id: "v10q1", wordId: "v10_disastrous", type: "CONTEXT (Concentrix Real Q)",
+          prompt: "The consequences of ignoring an urgent security breach could be ________ for the customer.",
+          options: ["declaring", "rebuking", "unfailing", "disastrous"], answer: 3,
+          explainAr: "سؤال مطابق لبنك Concentrix! عواقب تجاهل اختراق أمني هتكون disastrous (كارثية ومُدمِّرة)!",
+        },
+        {
+          id: "v10q2", wordId: "v10_efficient", type: "CONTEXT (Concentrix Real Q)",
+          prompt: "He completed the project successfully before the deadline. He is very ________.",
+          options: ["sharp", "smart", "shrewd", "efficient"], answer: 3,
+          explainAr: "سؤال حرفي من Concentrix! طالما أنجز المشروع بنجاح قبل الديدلاين بدون هدر وقت ⬅️ efficient (كفء ومُنجز)!",
+        },
+        {
+          id: "v10q3", wordId: "v10_industrious", type: "ANTONYM (opposite meaning)",
+          prompt: "Choose the closest ANTONYM (opposite meaning) for: INDUSTRIOUS",
+          options: ["Hardworking", "Diligent", "Lazy", "Efficient"], answer: 2,
+          explainAr: "السؤال طالب ANTONYM (العكس)! Industrious = مجتهد وشغّال بجد ⬅️ عكسها Lazy (كسول)!",
+        },
+        {
+          id: "v10q4", wordId: "v10_concise", type: "SYNONYM (same meaning)",
+          prompt: "FINAL LOCK-IN — Choose the closest SYNONYM (same meaning) for: CONCISE",
+          options: ["Wordy", "Brief", "Obscure", "Lengthy"], answer: 1,
+          explainAr: "قفلناها للأبد! CONCISE = مختصر ومفيد = BRIEF (مش Wordy)!",
+        },
+        {
+          id: "v10q5", wordId: "v10_obscure", type: "ANTONYM (opposite meaning)",
+          prompt: "FINAL LOCK-IN — Choose the closest ANTONYM (opposite meaning) for: OBSCURE",
+          options: ["Unclear", "Hidden", "Obvious", "Ambiguous"], answer: 2,
+          explainAr: "قفلناها للأبد! OBSCURE = غامض ⬅️ العكس (Antonym) هو OBVIOUS (واضح)!",
+        },
+        {
+          id: "v10q6", wordId: "v10_audacious", type: "ANTONYM (opposite meaning)",
+          prompt: "FINAL LOCK-IN — Choose the closest ANTONYM (opposite meaning) for: AUDACIOUS",
+          options: ["Bold", "Daring", "Cowardly", "Brave"], answer: 2,
+          explainAr: "AUDACIOUS = جريء وشجاع ⬅️ العكس هو COWARDLY (جبان)!",
+        },
+      ],
+    },
+
+    // ---------------- STAGE 3: GRAMMAR SNIPER (2 CORE RULES × 3 TRAPS = 6) ----------------
+    grammar: {
+      lessons: [
+        {
+          id: "g10l1",
+          badge: "ROUND 1 • PHASE 2 GRAMMAR RULE #5",
+          title: "Past Continuous ('was/were + -ing') & Past Perfect ('had + V3')",
+          wrongEx: "When I learning English... / If I had know early... / He was eats in a hurry",
+          rightEx: "When I WAS LEARNING English... / If I HAD KNOWN earlier... / He WAS EATING in a hurry",
+          explainAr: "قاعدتين بيرفعوا كلامك في قصص الماضي لـ B2+/C1 فوراً: (1) الفعل اللي فيه -ing في الماضي مستحيل يمشي لوحده — لازم قبله was/were (I was learning / He was eating). (2) بعد had دايماً التصريف التالت V3 (had known / had found / had locked)!",
+          deepBulletsAr: [
+            "🔍 خدعة الماضي المستمر (Concentrix + V3): أي فعل ينتهي بـ -ing لوحده بدون was/were غلط! (When I WAS learning / He WAS eating in a hurry — سؤال حرفي في Concentrix!).",
+            "🔍 خدعة التصريف التالت بعد had / have: أوعى تسيب الفعل في المصدر بعد had/have! لازم V3: had KNOWN (مش had know) • have EATEN (مش have eat) • would have IMPROVED!",
+            "🔍 مقارنة سريعة: early (بدري) vs earlier (بدري أكتر / قبل كده) • lately (مؤخراً الأيام دي) vs later (بعد كده في القصة)!",
+          ],
+        },
+        {
+          id: "g10l2",
+          badge: "ROUND 2 • PHASE 2 GRAMMAR RULE #6",
+          title: "Exact Prepositions & Reflexives (Concentrix Bank + Free Talk!)",
+          wrongEx: "walk for myself / similar of / opened on 9 AM / made for wood / ready on",
+          rightEx: "walk BY MYSELF / similar TO / opened AT 9 AM / made OF wood / ready FOR",
+          explainAr: "حروف الجر هي أكتر فخ في امتحانات Concentrix (جابتلك 50% أول مرة!). النهاردة هنقفل أشهر 6 تركيبات حقيقية من بنك Concentrix ومن كلامك الحر في Day 09!",
+          deepBulletsAr: [
+            "🔍 من كلامك في Day 09: لوحدي = BY MYSELF (أبداً مش by self ولا for myself) • شبيه بـ = SIMILAR TO (مش of ولا with) • بكرة الصبح = TOMORROW MORNING (بدون at)!",
+            "🔍 من بنك Concentrix الحقيقي: الساعات تاخد AT (at 9 AM — مش on!) • مصنوع من = MADE OF (made of wood — مش for!) • جاهز لـ = READY FOR (مش on!) • يكتب بحبر = IN green ink (مش by/into!).",
+            "🔍 الفاعل والعدد (Concentrix): 'There ARE several projects' (جمع!) + 'The number of men IS large' (كلمة The number مفرد فتاخد IS!).",
+          ],
+        },
+      ],
+      quiz: [
+        {
+          id: "g10q1", ruleId: "g10l1",
+          prompt: "Choose the grammatically correct sentence (Concentrix Real Pattern):",
+          options: [
+            "He was eats in a hurry when the security alert arrived.",
+            "He was to eat in a hurry when the security alert arrived.",
+            "He was eating in a hurry when the security alert arrived.",
+            "He eating in a hurry when the security alert arrived.",
+          ],
+          answer: 2,
+          explainAr: "حدث كان مستمر في الماضي وقطعه حدث تاني ⬅️ الماضي المستمر: was/were + V-ing (was eating)!",
+          optionExplainsAr: [
+            "❌ غلط: ممنوع 'was + فعل فيه s' (was eats غلط تماماً!).",
+            "❌ غلط: 'was to eat' مش ماضي مستمر ومش بتعبر عن حدث كان شغال وقت التنبيه!",
+            "✅ صح 100%! 'He was eating' (ماضي مستمر كامل!) + 'when the alert arrived' (ماضي بسيط).",
+            "❌ غلط: نسيت 'was' قبل 'eating' (زي 'when I learning' في V3)!",
+          ],
+          ruleTipAr: "معادلة مقفولة: was / were + V-ing (I was learning / He was eating / We were working)!",
+        },
+        {
+          id: "g10q2", ruleId: "g10l1",
+          prompt: "Choose the grammatically correct Third Conditional sentence:",
+          options: [
+            "If I had know about the fraud alert earlier, I would have locked the card sooner.",
+            "If I had known about the fraud alert earlier, I would have locked the card sooner.",
+            "If I had known about the fraud alert earlier, I would locked the card sooner.",
+            "If I have known about the fraud alert early, I would have locked the card sooner.",
+          ],
+          answer: 1,
+          explainAr: "الشرط الثالث في الماضي: If + had + V3 (had known) ... would + have + V3 (would have locked)!",
+          optionExplainsAr: [
+            "❌ غلط: بعد 'had' لازم التصريف التالت 'known' مش المصدر 'know'!",
+            "✅ صح 100% (C1!): 'If I had known ... earlier, I would have locked ... sooner'!",
+            "❌ غلط: نسيت 'have' بعد 'would' ('would locked' ممنوع — بعد would مصدر: would HAVE locked!).",
+            "❌ غلط: في الشرط التالت بنستخدم 'had known' (ماضي تام) مش 'have known'، ومعاها 'earlier'!",
+          ],
+          ruleTipAr: "احفظ التصريف التالت لأشهر 5 أفعال: know → known • find → found • take → taken • write → written • see → seen!",
+        },
+        {
+          id: "g10q3", ruleId: "g10l1",
+          prompt: "Choose the sentence that correctly distinguishes 'later' and 'lately':",
+          options: [
+            "First I stopped taking classes; lately, I went back to studying by myself.",
+            "First I stopped taking classes; later, I went back to studying by myself.",
+            "First I stopped taking classes; later, I went back to studying by self.",
+            "First I was stop taking classes; later, I went back to studying by myself.",
+          ],
+          answer: 1,
+          explainAr: "لما تحكي تسلسل أحداث في الماضي ('بعد كده') بنستخدم LATER (مش lately اللي معناها مؤخراً الأيام دي)، ومعاها BY MYSELF!",
+          optionExplainsAr: [
+            "❌ غلط: 'lately' بتستخدم مع المضارع التام (مؤخراً) مش لتسلسل قصة ماضي ('بعد كده' = later)!",
+            "✅ صح 100%! 'later' (بعد كده) + 'went back to studying' + 'by myself'!",
+            "❌ صلّحت 'later' ✅ لكن 'by self' ناقصة 'my' (لازم by myself)!",
+            "❌ غلط: 'I was stop' تركيب خطأ (be + فعل مجرد ممنوع — الصح I stopped!).",
+          ],
+          ruleTipAr: "لقطة سريعة: في قصص الماضي قول LATER (بعد كده) • في الحاضر قول LATELY (مؤخراً، زي I have been busy lately)!",
+        },
+        {
+          id: "g10q4", ruleId: "g10l2",
+          prompt: "Choose the sentence with ZERO preposition errors (Concentrix Real Bank):",
+          options: [
+            "I opened the store on 9 AM yesterday, and this table is made for rosewood.",
+            "I opened the store at 9 AM yesterday, and this table is made of rosewood.",
+            "I opened the store in 9 AM yesterday, and this table is made from rosewood.",
+            "I opened the store at 9 AM yesterday, and this table is made for rosewood.",
+          ],
+          answer: 1,
+          explainAr: "سؤالين حقيقيين من بنك Concentrix مدمجين مع بعض: الساعات تاخد AT (at 9 AM)، والمادة المصنوع منها الشيء تاخد MADE OF (made of rosewood)!",
+          optionExplainsAr: [
+            "❌ غلطين: الساعات بتاخد 'at' مش 'on'، والخشب ياخد 'made of' مش 'made for'!",
+            "✅ صح 100%! 'at 9 AM' (ساعة محددة) + 'made of rosewood' (مصنوع من)!",
+            "❌ غلط: الساعات بتاخد 'at' مش 'in'!",
+            "❌ صلّحت 'at 9 AM' ✅ لكن 'made for rosewood' غلط (معناها مصنوع علشان الخشب بدل مصنوع من الخشب)!",
+          ],
+          ruleTipAr: "خريطة Concentrix: AT + ساعة (at 9 AM / at 5 PM) • ON + يوم (on Monday) • IN + مدينة/شهر (in Alexandria) • MADE OF + مادة!",
+        },
+        {
+          id: "g10q5", ruleId: "g10l2",
+          prompt: "Choose the sentence with correct prepositions (Concentrix + Free Talk):",
+          options: [
+            "This bread is similar of pizza dough, and I am getting ready on my interview.",
+            "This bread is similar to pizza dough, and I am getting ready for my interview.",
+            "This bread is similar with pizza dough, and I am getting ready for my interview.",
+            "This bread is similar to pizza dough, and I am getting ready on my interview.",
+          ],
+          answer: 1,
+          explainAr: "دائماً SIMILAR TO (شبيه بـ) ودائماً READY FOR (جاهز لـ)!",
+          optionExplainsAr: [
+            "❌ غلطين: 'similar of' غلط (الصح similar TO) و 'ready on' غلط (الصح ready FOR)!",
+            "✅ صح 100%! 'similar TO' + 'ready FOR' = حروف جر B2+ مظبوطة 100%!",
+            "❌ 'similar with' ترجمة حرفية غلط — في الإنجليزي similar بتاخد TO فقط!",
+            "❌ صلّحت 'similar to' ✅ بس وقعت في فخ Concentrix بتاع 'ready on' (الصح ready FOR)!",
+          ],
+          ruleTipAr: "احفظهم لزقة واحدة: SIMILAR TO • READY FOR • FOCUS ON • BY MYSELF!",
+        },
+        {
+          id: "g10q6", ruleId: "g10l2",
+          prompt: "Choose the grammatically correct sentence (Concentrix Subject-Verb Real Bank):",
+          options: [
+            "There is several security alerts, and the number of affected accounts are small.",
+            "There are several security alerts, and the number of affected accounts is small.",
+            "There are several security alerts, and the number of affected accounts are small.",
+            "There is several security alerts, and the number of affected accounts is small.",
+          ],
+          answer: 1,
+          explainAr: "فخّين مشهورين جداً في Concentrix: (1) several + جمع تاخد There ARE. (2) عبارة 'The number of [plural]' الفاعل فيها كلمة (The number = مفرد) فتاخد IS!",
+          optionExplainsAr: [
+            "❌ عكست الاتنين! 'several alerts' جمع ⬅️ There ARE، و 'The number of...' مفرد ⬅️ IS!",
+            "✅ صح 100%! 'There ARE several alerts' (جمع) + 'The number of ... IS small' (مفرد)!",
+            "❌ النص الأول صح ✅، لكن 'The number of...' بتعامل مفرد فتاخد IS (مش are)!",
+            "❌ النص التاني صح ✅، لكن 'several security alerts' جمع فتاخد There ARE (مش There is)!",
+          ],
+          ruleTipAr: "فخ Concentrix الذهبي: There ARE several [plural] | THE NUMBER OF [plural] + IS (مفرد دايماً!)!",
+        },
+      ],
+    },
+
+    // ---------------- STAGE 4: LISTENING & 5S MEMORY (<= 3 REPLAYS CHALLENGE!) ----------------
+    listening: {
+      memoryDrills: [
+        {
+          id: "mem10", audio: "audio/day10/memory/m10.mp3", voiceTag: "US Male • 12 words",
+          fullText: "I have locked your compromised card immediately to prevent any unauthorized charges.",
+          chunks: ["I have locked", "your compromised card", "immediately", "to prevent any unauthorized charges."],
+          tipAr: "لاحظ نطق locked (LOKT) بمقطع واحد! قسّمها كتلتين: (I have locked your compromised card immediately) + (to prevent any unauthorized charges).",
+        },
+        {
+          id: "mem11", audio: "audio/day10/memory/m11.mp3", voiceTag: "UK Female • 12 words",
+          fullText: "We offer express shipping to your exact address at zero extra cost.",
+          chunks: ["We offer", "express shipping", "to your exact address", "at zero extra cost."],
+          tipAr: "لهجة بريطاني! اجمع الـ 3 أصوات السحرية في نفس واحدة: offer (F) + shipping (SH) + exact (ig-ZAKT)!",
+        },
+        {
+          id: "mem12", audio: "audio/day10/memory/m12.mp3", voiceTag: "US Female • 13 words",
+          fullText: "Our security team will investigate every detail and email you a concise update.",
+          chunks: ["Our security team", "will investigate", "every detail", "and email you a concise update."],
+          tipAr: "13 كلمة = مستوى Concentrix الحقيقي! لاحظ (every detail) مفرد + كلمة (concise)!",
+        },
+      ],
+      conversation: {
+        title: "Call Center Dialogue: ApexBank Urgent Security Alert (Karim & Nadia)",
+        instructionAr: "🔥 حافظ على سلسلة الـ 100% (يومين ورا بعض 4/4!) — والنهاردة التحدي تنزّل الإعادات من 11 لـ 3 إعادات بس! اقرأ الـ 3 رادارات والأسئلة الأول، اسمع مرة 🐢 0.85x ومرتين ⚡ 1.0x وجاوب!",
+        audioSlow: "audio/day10/day10_listening_conv_slow.mp3",
+        audio: "audio/day10/day10_listening_conv_natural.mp3",
+        preKeywords: [
+          "🎯 Radar #1: Time of the alert & exact dollar amount ($___) attempted",
+          "🎯 Radar #2: What happened to the $450 charge (paid or blocked?)",
+          "🎯 Radar #3: Card delivery day (___ morning) + exact Case Number",
+        ],
+        questions: [
+          {
+            id: "d10lc1",
+            prompt: "1. Why is Nadia calling ApexBank Security Support?",
+            options: [
+              "She lost her wallet on the bus this morning.",
+              "She got a 2:15 PM text alert about an unauthorized $450 online purchase attempt from another city.",
+              "She wants to upgrade her debit card to a travel credit card.",
+              "Her monthly salary deposit did not arrive on time.",
+            ],
+            answer: 1,
+            explainAr: "Nadia قالت بوضوح: 'At two fifteen PM I got a text alert saying someone tried a four hundred fifty dollar online purchase on my debit card from another city!'",
+            optionExplainsAr: [
+              "❌ غلط: هي مقالتش إن محفظتها ضاعت — هي جالها رسالة تنبيه بمحاولة شراء أونلاين!",
+              "✅ صح 100%! رسالة الساعة 2:15 PM بمحاولة شراء بـ 450 دولار من مدينة تانية.",
+              "❌ غلط: دي مكالمة طوارئ أمنية مش ترقية كارت.",
+              "❌ غلط: مفيش أي ذكر لمرتب أو تحويل راتب.",
+            ],
+          },
+          {
+            id: "d10lc2",
+            prompt: "2. What happened to the $450 unauthorized charge?",
+            options: [
+              "The money was deducted and will take 7 business days to refund.",
+              "ApexBank's efficient fraud filter already blocked it, so zero money left her account.",
+              "Karim had to call the merchant to ask for a cancellation.",
+              "Half of the amount was charged as a temporary hold.",
+            ],
+            answer: 1,
+            explainAr: "Karim طمّنها وقال: 'our efficient fraud filter already blocked that four hundred fifty dollar charge, so zero money left your account.'",
+            optionExplainsAr: [
+              "❌ غلط: مفيش ولا دولار اتخصم أصلاً!",
+              "✅ صح 100%! نظام الحماية منع العملية فوراً ومفيش أي فلوس خرجت من حسابها!",
+              "❌ غلط: كريم مكلمش التاجر — النظام قفلها أوتوماتيك.",
+              "❌ غلط: قال 'zero money left your account' (صفر!).",
+            ],
+          },
+          {
+            id: "d10lc3",
+            prompt: "3. Besides locking the card, what two actions does Karim take to protect Nadia?",
+            options: [
+              "He closes her bank account permanently and mails a paper check.",
+              "He resets her password link with two-factor authentication and ships a free replacement card arriving Thursday morning.",
+              "He tells her to visit the branch on Friday with her passport.",
+              "He transfers her to the billing department to pay an express courier fee.",
+            ],
+            answer: 1,
+            explainAr: "Karim قال: 'I am resetting your password link and activating two-factor authentication right now. We are also shipping a free replacement card... so it will be delivered by Thursday morning.'",
+            optionExplainsAr: [
+              "❌ غلط: مقفلش الحساب البنكي — قفل الكارت المخترق بس وبعت كارت بديل مجاني!",
+              "✅ صح 100%! بعت رابط تغيير الباسورد + فعّل التحقق الثنائي (2FA) + شحن كارت بديل مجاني يوصل الخميس الصبح!",
+              "❌ غلط: مفيش زيارة فرع ولا باسبور.",
+              "❌ غلط: الشحن السريع مجاني تماماً ومفيش تحويل لقسم الفواتير.",
+            ],
+          },
+          {
+            id: "d10lc4",
+            prompt: "4. What is Nadia's exact case number, and how will she receive a written summary?",
+            options: [
+              "Case #8842, sent by postal mail next week.",
+              "Case #SEC-904, sent in a concise confirmation email right after the call.",
+              "Case #450-CA, sent by SMS only.",
+              "Karim said no case number is needed since the charge was blocked.",
+            ],
+            answer: 1,
+            explainAr: "Karim قال بالنص: 'Your case number is S E C nine zero four, and I will email you a concise confirmation with every detail right after our call.' (لاحظ فخ 8842: دي آخر 4 أرقام الكارت مش رقم الحالة!).",
+            optionExplainsAr: [
+              "❌ فخ ذكي! 8842 دي آخر 4 أرقام الكارت (last four digits)، مش رقم الحالة!",
+              "✅ صح 100%! رقم الحالة SEC-904 وهيبعتلها إيميل تأكيد مختصر ومفيد (concise) بعد المكالمة مباشرة!",
+              "❌ غلط: 450 ده مبلغ العملية المرفوضة مش رقم الحالة.",
+              "❌ غلط: إداها رقم الحالة بوضوح وبعتلها إيميل تأكيد.",
+            ],
+          },
+        ],
+        transcript: [
+          { speaker: "Karim (Agent)", text: "Thank you for calling ApexBank Security Support, this is Karim. How can I assist you today?", clue: false },
+          { speaker: "Nadia (Customer)", text: "Hi Karim, I am really worried! At two fifteen PM I got a text alert saying someone tried a four hundred fifty dollar online purchase on my debit card from another city!", clue: true },
+          { speaker: "Karim (Agent)", text: "I completely understand why you feel stressed, Nadia, and I sincerely apologize for this scare. You did the exact right thing by calling immediately. May I verify your exact billing address and the last four digits of your card?", clue: false },
+          { speaker: "Nadia (Customer)", text: "Yes, it is forty-five Nile Avenue, Cairo, and the last four digits are eight, eight, four, two.", clue: false },
+          { speaker: "Karim (Agent)", text: "Thank you for verifying every detail. I have locked your compromised card right now, and I have great news: our efficient fraud filter already blocked that four hundred fifty dollar charge, so zero money left your account.", clue: true },
+          { speaker: "Nadia (Customer)", text: "Oh thank goodness! What about my online banking login? Could they still access it?", clue: false },
+          { speaker: "Karim (Agent)", text: "I am resetting your password link and activating two-factor authentication right now. We are also shipping a free replacement card to your exact address by express courier, so it will be delivered by Thursday morning.", clue: true },
+          { speaker: "Nadia (Customer)", text: "That is such a relief. Can you send me a case number in case I need to follow up?", clue: false },
+          { speaker: "Karim (Agent)", text: "Absolutely. Your case number is SEC-904, and I will email you a concise confirmation with every detail right after our call.", clue: true },
+        ],
+      },
+    },
+
+    // ---------------- STAGE 5: WRITING & 30+ WPM TYPING SPRINT ----------------
+    writing: {
+      title: "TP-Style Email Sprint: ApexBank Urgent Security Follow-Up",
+      durationSec: 240,
+      targetWpm: 30,
+      placeholder: "Dear Nadia,\n\nThank you for contacting ApexBank Security Support today...",
+      promptEn:
+        "A customer named Nadia called ApexBank Security Support (Case #SEC-904) after a 2:15 PM alert for an unauthorized $450 online purchase on her debit card ending in 8842. Write a concise follow-up email (65–110 words): apologize sincerely for the stress, confirm her compromised card is locked and the $450 charge was blocked with zero loss, confirm two-factor authentication is active and a free replacement card will be delivered by Thursday morning, and close professionally.",
+      promptAr:
+        "اكتب إيميل متابعة لـ Nadia (حالة #SEC-904) من ApexBank Security Support: اعتذر عن القلق، أكّد إن الكارت (8842) اتقفل والـ $450 اتمنعت بدون أي خسارة، وإن التحقق الثنائي شغال والكارت البديل المجاني هيوصل الخميس الصبح (will be delivered by Thursday morning — بدون at!). ⚡ جرّب هيكل الـ 45 كلمة السريع عشان ترفع سرعتك من 14 لـ 25–30 WPM وتلحق تراجع الإملاء (contacting / investigation / delivered) قبل ما الوقت يخلص!",
+      keywords: ["nadia", "904", "apexbank", "apologize", "sorry", "8842", "locked", "blocked", "450", "replacement", "delivered", "thursday", "assistance", "regards"],
+      modelEmail:
+        "Dear Nadia,\n\nThank you for contacting ApexBank Security Support today. I sincerely apologize for the stress caused by the unauthorized $450 purchase attempt (Case #SEC-904).\n\nI am writing to confirm that your compromised debit card ending in 8842 has been locked immediately, and the $450 charge was blocked with zero money leaving your account. We have also reset your login protection with two-factor authentication, and a free replacement card will be delivered to your exact address by Thursday morning.\n\nPlease reply to this email if you need any further assistance.\n\nBest regards,\nAmir Osama\nApexBank Security Support",
+    },
+
+    // ---------------- STAGE 6: SPEAKING MISSION (LIVE ROLEPLAY RULE + 10s SILENT RULE!) ----------------
+    speaking: {
+      restNoteAr: "🎙️ هنا الـ 4 تراكات الكاملة بتاعة Day 10! 🚨 قاعدة حاسمة النهاردة في الفويس #1: ممنوع تقرأ سكريبت V2! اسمع صوت العميلة نادية في الملف #3 ورد عليها لايف من دماغك (زي ما جبت 86/100 في Day 06!) — وفي V3 و V4 طبّق قاعدة الـ 10 ثواني الصامتة اللي وصلتك لـ 74/100!",
+      audios: [
+        { id: "d10_slow", title: "1. Mouth Gym + Slow Shadowing (US)", descAr: "1-beat -ed (faced/used/worked/improved/relaxed/locked) • offer (F) • exact • shipping (SH) • delivered (L) • every detail • by myself • similar to.", src: "audio/day10/Day10_MouthGym_and_Shadowing_SLOW.mp3" },
+        { id: "d10_nat", title: "2. Natural Speed Shadowing (US)", descAr: "اسمعه مرتين وقلّد السرعة والإيقاع بالظبط في الفويس #2.", src: "audio/day10/Day10_Shadowing_NATURAL.mp3" },
+        { id: "d10_cust", title: "3. LIVE Customer — Hacked Account ($450 Alert!)", descAr: "نادية متوترة جداً عشان حد حاول يسحب 450 دولار من كارتها! اسمعها ورد عليها لايف من دماغك في الفويس #1 (ممنوع تقرأ V2!).", src: "audio/day10/Day10_Customer_HackedAccount.mp3" },
+        { id: "d10_lr", title: "4. BONUS — Concentrix Listen & Repeat (5 Official Clips)", descAr: "5 جمل رسمية من بنك Concentrix ورا كل جملة 6 ثواني صمت تكرر فيها بالسرعة الطبيعية.", src: "audio/day10/Day10_Concentrix_ListenRepeat_Drill.mp3" },
+      ],
+      shadowingScript:
+        "Thank you for calling ApexBank Security Support, my name is Amir, how can I assist you today? I completely understand why you feel worried, and I sincerely apologize for the stress you faced today. While I check every detail on your account, please stay on the line for one moment. I have locked your compromised card immediately, and our efficient fraud system already blocked the four hundred fifty dollar charge, so zero money is missing. I also opened an urgent security investigation and reset your login protection. We offer a free replacement card with express shipping, which will be delivered to your exact address by Thursday morning. If you prefer to review everything by yourself, I will email you a concise summary right after this call. Is there anything else I can assist you with today?",
+      tasks: [
+        { num: 1, title: "Voice 1 — Live Roleplay (رد لايف على نادية — ممنوع تقرأ V2!)", descAr: "اسمع نادية في الملف #3 ورد عليها لايف بطريقتك (ارحب بيها، استنى ثانية، هدّيها، اسألها على العنوان وآخر 4 أرقام، أكّد إن الكارت اتقفل والـ $450 اتمنعت، واعرض كارت بديل مجاني يوصل الخميس الصبح). راقب: offer (F) • exact • delivered (L) • every detail!" },
+        { num: 2, title: "Voice 2 — Natural Speed Shadowing", descAr: "قلّد الملف #2 بنفس السرعة النيتف مع 1-beat -ed (faced / locked / blocked) + offer (F) + exact (ig-ZAKT) + shipping (SH) + missing (MIS-ing) + delivered (L)." },
+        { num: 3, title: "Voice 3 — Blind Opinion: الشغل من البيت vs الشغل من المكتب (60–90 ثانية!)", descAr: "🎯 فرصة قفل B4 (Prefer) + B1 لـ CURED (3/3)! فكّر 10 ثواني صامت (أيهما بتفضّله؟ ميزتين + عيب واحد) واتكلم بحرية! استخدم 'I Prefer' بـ P قوية + 'similar to' / 'by myself' لو احتجتهم + صفر 'I using / is has'!" },
+        { num: 4, title: "Voice 4 — Blind Past Story: رحلة أو خروجة أو موقف لا يُنسى (60–90 ثانية!)", descAr: "🎯 فرصة قفل B3 (الماضي و should have) لـ CURED (3/3)! فكّر 10 ثواني صامت (4 صناديق) واختم بـ 'I/We should have + V3' (أو 'If I had known earlier...'). راقب 1-beat -ed (FAYST / YOOZD / WERKT / STOPT / re-LAKST) + 'when I was...' + 'later'!" },
+      ],
+    },
+  };
+})(window);

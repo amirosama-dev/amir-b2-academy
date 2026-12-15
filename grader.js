@@ -41,9 +41,12 @@
     { rx: /\b(the|your)\s+(router|package|parcel|card|order|replacement|item)\s+delivered\b/, msg: "استخدم المبني للمجهول للتوصيل: 'will be delivered' أو 'was delivered' (مش 'router delivered'!)." },
     { rx: /\bwill\s+(delivered|refunded|shipped|sent|updated)\b/, msg: "نسيت كلمة 'be' في المبني للمجهول: اكتب 'will BE delivered / will BE refunded'." },
     { rx: /\bevery\s+(details|customers|orders|days|items)\b/, msg: "بعد 'every' الاسم دايماً مفرد بدون s ('every detail / every customer')." },
+    { rx: /\b(tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\s+at\s+(morning|afternoon|evening|night)\b/, msg: "بدون 'at' قبل morning/afternoon — اكتب 'tomorrow morning' أو 'Thursday morning' مباشرة!" },
+    { rx: /\bsimilar\s+(of|with)\b/, msg: "اكتب 'similar TO' (مش similar of ولا similar with)." },
+    { rx: /\b(by\s+self|for\s+myself)\b/, msg: "اكتب 'by myself' (مش by self ولا for myself)." },
   ];
 
-  const COMMON_TYPO_RX = /\b(accoumt|berifed|verifed|recieved|deliverd|updatesand|tomorow|tommorrow|adress|custommer|suport|upgrage|mondey|detailes|confirmmed|unlokced|routre|activaton|contaction|upgrad|alreadt|confrim|mnday|pakage|replacment|investigaton|corier)\b/gi;
+  const COMMON_TYPO_RX = /\b(accoumt|berifed|verifed|recieved|deliverd|updatesand|tomorow|tommorrow|adress|custommer|suport|upgrage|mondey|detailes|confirmmed|unlokced|routre|activaton|contaction|contactiom|upgrad|alreadt|confrim|mnday|pakage|replacment|replasment|investigaton|investigatuin|corier|couirer|securty|pasword|immediatly|unathorized|thursady)\b/gi;
 
   function normalizeText(raw) {
     let s = String(raw || "").toLowerCase().replace(/[’‘`]/g, "'");
