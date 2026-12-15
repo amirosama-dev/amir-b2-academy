@@ -189,6 +189,7 @@
 
       // Email Before/After X-Ray shown in Tab 3
       emailXray: {
+        headingAr: "إيميل Day 08 طلع لـ 60/100 (+10 درجات!) — ودول آخر 3 حاجات يوصّلوه لـ 90+:",
         wrongSnippet: "Thank you for contaction NovaTel ... to upgrad ... We alreadt confrim your upgrade with zero activation fees,unlimited ... The router delivered on Mnday. Thanks, Amir",
         rightSnippet: "Thank you for contacting NovaTel Billing Support to upgrade to the Plus Plan. We have already confirmed your upgrade with zero activation fees, unlimited high-speed data, and a free Wi-Fi router. Your router will be delivered on Monday. Please reply if you need further assistance. Best regards, Amir Osama",
         bulletsAr: [

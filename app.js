@@ -902,7 +902,7 @@
         ${!isRematch && fm.emailXray ? `
           <div class="clinic-xray-box">
             <span class="eyebrow rose">✉️ DAY ${pad2(day.day - 1)} EMAIL X-RAY — BEFORE vs AFTER</span>
-            <h3 class="ar" style="margin:8px 0;">ليه إيميل Day ${pad2(day.day - 1)} أخد 50/100 في تقييم HR (رغم إن سرعتك 32 WPM ممتازة!)</h3>
+            <h3 class="ar" style="margin:8px 0;">${escapeHtml(fm.emailXray.headingAr || `مراجعة أخطاء إيميل Day ${pad2(day.day - 1)} (Before vs After)`)}</h3>
             <div class="vs-grid">
               <div class="vs-box wrong" style="font-weight:600; font-size:0.84rem;">❌ ${escapeHtml(fm.emailXray.wrongSnippet)}</div>
               <div class="vs-box right" style="font-weight:600; font-size:0.84rem;">✅ ${escapeHtml(fm.emailXray.rightSnippet)}</div>
