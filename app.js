@@ -312,7 +312,13 @@
       const prOk = (dState.clinicPron || []).length;
       const fqArr = Object.values(dState.clinicQuiz || {});
       const fqOk = fqArr.filter((x) => x.correct || x.rematched).length;
-      clinicLine = `Pre-Day Clinic: Listening Rescue ${lrOk}/${fm.listeningRescue.length} • Short Pron Clips ${prOk}/${fm.pronDrills.length} • Fix Traps ${fqOk}/${fm.quiz.length}`;
+      const fqWrong = fqArr.filter((x) => !x.correct).map((x) => {
+        const q = (fm.quiz || []).find((item) => item.id === x.id);
+        const pickedL = typeof x.pickedIdx === "number" ? String.fromCharCode(65 + x.pickedIdx) : "?";
+        const rightL = q && typeof q.answer === "number" ? String.fromCharCode(65 + q.answer) : "?";
+        return `${x.id}:${pickedL}->${rightL}${x.rematched ? "(fixed)" : ""}`;
+      });
+      clinicLine = `Pre-Day Clinic: Listening Rescue ${lrOk}/${fm.listeningRescue.length} • Short Pron Clips ${prOk}/${fm.pronDrills.length} • Fix Traps ${fqOk}/${fm.quiz.length}${fqWrong.length ? " | Missed: " + fqWrong.join(", ") : ""}`;
     }
     const vq = Object.values(dState.vocabQuiz || {});
     const vOk = vq.filter((x) => x.correct || x.rematched).length;
@@ -913,16 +919,20 @@
           </div>
         ` : ""}
 
-        <div class="btn-row space-between keep-inline" style="margin-bottom:10px;">
-          <h3 class="ar">${isRematch ? "🔥 صحّح الفخاخ اللي وقعت فيها:" : `⚡ اختبار قفل أخطاء Day ${pad2(day.day - 1)} (${fqList.length} فخاخ بـ X-Ray كامل):`}</h3>
-          ${fqWrongIds.length > 0 && !isRematch ? `<button class="btn btn-danger btn-sm" id="btn-clinic-rematch">🔥 صحّح الغلطات (${fqWrongIds.length})</button>` : ""}
+        <div class="btn-row space-between" style="margin-bottom:10px; flex-wrap:wrap; gap:8px; align-items:center;">
+          <h3 class="ar">${isRematch ? `🔥 صحّح الفخاخ اللي وقعت فيها (باقي ${list.length}):` : `⚡ اختبار قفل أخطاء Day ${pad2(day.day - 1)} (${fqList.length} فخاخ بـ X-Ray كامل):`}</h3>
+          <div class="btn-row keep-inline" style="gap:6px; flex-wrap:wrap;">
+            ${fqWrongIds.length > 0 && !isRematch ? `<button class="btn btn-danger btn-sm" id="btn-clinic-rematch">🔥 صحّح الغلطات (${fqWrongIds.length})</button>` : ""}
+            ${fqDone > 0 && !isRematch ? `<button class="btn btn-ghost btn-sm" id="btn-clinic-reset">🔄 أعد الـ ${fqList.length} أسئلة</button>` : ""}
+          </div>
         </div>
 
         ${list.map((q, idx) => {
           const rec = isRematch ? null : dState.clinicQuiz[q.id];
           const answered = Boolean(rec);
+          const isFixed = Boolean(rec && (rec.correct || rec.rematched));
           return `
-            <div class="quiz-item ${answered ? (rec.correct ? "correct" : "wrong") : ""}">
+            <div class="quiz-item ${answered ? (isFixed ? "correct" : "wrong") : ""}">
               <div class="btn-row space-between keep-inline">
                 <span class="eyebrow gold">${escapeHtml(q.tag || `TRAP #${idx + 1}`)}</span>
                 <button class="btn btn-ghost btn-sm" data-cask="${escapeHtml(q.prompt)}">❓ اشرحهالي</button>
@@ -939,8 +949,8 @@
                 }).join("")}
               </div>
               ${answered ? `
-                <div class="micro-fix ar ${rec.correct ? "ok" : "err"}">
-                  <div style="font-weight:800; margin-bottom:6px;">${rec.correct ? "✅ قفّلت الغلطة! بص التفصيل الكامل للـ 4 اختيارات:" : "❌ وقعت تاني — بص ليه كل اختيار غلط وإيه الصح:"}</div>
+                <div class="micro-fix ar ${isFixed ? "ok" : "err"}">
+                  <div style="font-weight:800; margin-bottom:6px;">${rec.correct ? "✅ قفّلت الغلطة! بص التفصيل الكامل للـ 4 اختيارات:" : rec.rematched ? "✅ صحّحتها في الإعادة! بص التفصيل الكامل للـ 4 اختيارات:" : "❌ وقعت تاني — بص ليه كل اختيار غلط وإيه الصح:"}</div>
                   ${q.optionExplainsAr ? `
                     <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
                       ${q.optionExplainsAr.map((ex, ei) => `
@@ -1006,8 +1016,13 @@
       if (isRem) {
         if (isCorrect) {
           dState.clinicQuiz[qid].rematched = true;
-          ui.clinicStep = "quiz";
-          showToast("✅ قفّلت الغلطة!");
+          const remaining = fqList.filter((x) => dState.clinicQuiz[x.id] && !dState.clinicQuiz[x.id].correct && !dState.clinicQuiz[x.id].rematched).length;
+          if (remaining === 0) {
+            ui.clinicStep = "quiz";
+            showToast("🎉 قفّلت كل غلطات العيادة!");
+          } else {
+            showToast(`✅ قفّلتها! باقي ${remaining} بس`);
+          }
         } else showToast("❌ جرّب تاني!");
       } else {
         dState.clinicQuiz[qid] = { id: qid, pickedIdx: oi, pickedText: q.options[oi], correctText: q.options[q.answer], correct: isCorrect, rematched: false };
@@ -1021,7 +1036,16 @@
     const toQuiz = $("btn-clinic-to-quiz");
     if (toQuiz) toQuiz.addEventListener("click", () => { ui.clinicStep = "quiz"; renderFocusedStage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
     const goRem = $("btn-clinic-rematch");
-    if (goRem) goRem.addEventListener("click", () => { ui.clinicStep = "rematch"; renderFocusedStage(); });
+    if (goRem) goRem.addEventListener("click", () => { ui.clinicStep = "rematch"; renderFocusedStage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    const goReset = $("btn-clinic-reset");
+    if (goReset) goReset.addEventListener("click", () => {
+      dState.clinicQuiz = {};
+      ui.clinicStep = "quiz";
+      scheduleSync(true);
+      renderFocusedStage();
+      showToast("🔄 تم تصفير الأسئلة — جرّب تاني!");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 
   // ---------------- STAGE 1: VOCABULARY (3 SETS × FLIP CARD -> MATCH GAME -> MINI QUIZ) ----------------
