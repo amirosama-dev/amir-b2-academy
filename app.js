@@ -897,7 +897,7 @@
         }).join("")}
         ${prDone >= prList.length ? `
           <div class="btn-row" style="justify-content:flex-end; margin-top:14px;">
-            <button class="btn btn-gold" id="btn-clinic-to-quiz">التالي: ✉️ مراجعة الإيميل + 5 فخاخ نهائية →</button>
+            <button class="btn btn-gold" id="btn-clinic-to-quiz">التالي: ✉️ مراجعة الإيميل + ${fqList.length} فخاخ نهائية →</button>
           </div>
         ` : ""}
       `;
@@ -1788,10 +1788,11 @@
             </div>
           `).join("")}
         </div>
+        ${sp.shadowingScript ? `
         <details style="margin-bottom:16px;">
           <summary style="cursor:pointer; font-weight:700; color:var(--gold); padding:10px; background:var(--surface-2); border-radius:10px;">📝 Show Shadowing Script</summary>
           <div class="transcript-box" style="margin-top:8px;">"${escapeHtml(sp.shadowingScript)}"</div>
-        </details>
+        </details>` : ""}
         <h3 style="margin-bottom:10px;">✅ Recording Checklist</h3>
         ${sp.tasks.map((t) => `
           <label class="checklist-item">
