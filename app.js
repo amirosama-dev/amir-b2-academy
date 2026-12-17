@@ -35,15 +35,33 @@
   function getStagesForDay(day) {
     const list = [];
     if (day && day.fixMistakes) {
+      const lrN = (day.fixMistakes.listeningRescue || []).length;
+      const prN = (day.fixMistakes.pronDrills || []).length;
+      const qN = (day.fixMistakes.quiz || []).length;
       list.push({
         key: "fixMistakes",
         icon: "🩹",
         title: `Pre-Day ${pad2(day.day)} Mistakes Clinic`,
-        titleAr: `عيادة تصحيح أخطاء Day ${pad2(day.day - 1)} أولاً (سمعي + 5 مقاطع قصيرة 4ث + إيميل)`,
-        whyAr: `نقفّل كل أخطاء Day ${pad2(day.day - 1)} السمعية والصوتية والإيميل الأول — وأول ما تخلصها يفتحلك Day ${pad2(day.day)} بالكامل!`,
+        titleAr: `عيادة تصحيح أخطاء Day ${pad2(day.day - 1)} أولاً (${lrN} مراجعة + ${prN} مقاطع قصيرة 4ث + ${qN} فخاخ)`,
+        whyAr: `نقفّل كل أخطاء Day ${pad2(day.day - 1)} الأول — وأول ما تخلصها يفتحلك Day ${pad2(day.day)} بالكامل!`,
       });
     }
-    BASE_STAGES.forEach((s) => list.push({ ...s }));
+    BASE_STAGES.forEach((s) => {
+      const copy = { ...s };
+      if (day && s.key === "listening" && day.listening) {
+        const memN = (day.listening.memoryDrills || []).length;
+        const hasSlow = Boolean(day.listening.conversation && day.listening.conversation.audioSlow);
+        copy.titleAr = `${memN} جمل ذاكرة 5 ثواني + محادثة استماع ${hasSlow ? "بسرعتين (0.85x / 1.0x)" : "بالسرعة الحقيقية (1.0x)"}`;
+        copy.whyAr = hasSlow ? "ندرب الودن والذاكرة الأول بوضوح وبعدها على سرعة الامتحان." : "5 جمل بدون كابشن لرفع Listen & Repeat + حوار سريع بالسرعة الحقيقية.";
+      } else if (day && s.key === "speaking" && day.speaking) {
+        const tN = (day.speaking.tasks || []).length;
+        const hasSh = Boolean(day.speaking.shadowingScript);
+        const countAr = tN === 2 ? "فويسين قصار" : `${tN} فويسات`;
+        copy.titleAr = hasSh ? `مهمة التحدث والـ Shadowing (التراكات الكاملة + ${countAr})` : `مهمة التحدث المركّزة (${countAr} — بدون Shadowing طويل!)`;
+        copy.whyAr = `التطبيق الصوتي النهائي — تبعت الـ ${countAr} في الشات عشان نقيمك ونفتح اليوم الجاي.`;
+      }
+      list.push(copy);
+    });
     return list.map((s, idx) => ({ ...s, num: idx + 1 }));
   }
 
@@ -659,7 +677,7 @@
           : `▶ Start Day ${pad2(day.day)}`;
 
     const heroRuleAr = day.fixMistakes && !st.map.fixMistakes.completed
-      ? `🔒 قبل ما يفتح Day ${pad2(day.day)}: خلّص عيادة تصحيح أخطاء Day ${pad2(day.day - 1)} (سمعي + 5 مقاطع قصيرة + إيميل) وهيفتحلك باقي اليوم تلقائياً!`
+      ? `🔒 قبل ما يفتح Day ${pad2(day.day)}: خلّص عيادة تصحيح أخطاء Day ${pad2(day.day - 1)} (${(day.fixMistakes.listeningRescue || []).length} مراجعة + ${(day.fixMistakes.pronDrills || []).length} مقاطع قصيرة + ${(day.fixMistakes.quiz || []).length} فخاخ) وهيفتحلك باقي اليوم تلقائياً!`
       : `🔒 نظام المراحل بالترتيب: كل مرحلة بتقفل اللي بعدها وتجهّز دماغك ليها.`;
 
     $("main-root").innerHTML = `
