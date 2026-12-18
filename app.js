@@ -265,7 +265,7 @@
       writing: {
         completed: wDone,
         unlocked: fmDone && vDone && gDone && lDone,
-        progressLabel: wDone ? `${dState.writing.wpm} WPM • ${dState.writing.score}%` : "4 min • 30+ WPM",
+        progressLabel: dState.writing ? `${dState.writing.wpm} WPM • ${dState.writing.score}%` : (hasWriting ? "4 min • 30+ WPM" : "Off today"),
         pct: wDone ? 100 : 0,
       },
       speaking: {
@@ -415,7 +415,7 @@
           grammarScore: `Grammar ${gPct}%`,
           listeningScore: `Listening ${lPct}%`,
           vocabScore: `Vocab ${vPct}%`,
-          writingScore: wr ? `Email ${wPct}% (${wr.wpm} WPM)` : "Email 0%",
+          writingScore: wr ? `Email ${wPct}% (${wr.wpm} WPM)` : (day.writing ? "Email 0%" : "Email Off"),
           weakestSkill: Object.values(progress.weakWordsVault || {}).filter((w) => (w.mastery || 0) < 3).map((w) => w.word).join(", ") || "None",
           focusWarnings: 0,
           pasteAttempts: wr ? (wr.pasteAttempts || 0) : 0,
@@ -1954,7 +1954,7 @@
           <button class="btn btn-gold btn-sm" id="btn-back-active">Back to Day ${pad2(CFG.currentDay)} →</button>
         </div>
         <h1>${escapeHtml(d.title)}</h1>
-        <div class="btn-row keep-inline" style="margin-bottom:10px;">
+        <div class="btn-row" style="margin-bottom:10px; flex-wrap:wrap; gap:6px;">
           ${d.roleplayScore != null ? `<span class="eyebrow gold">Roleplay: ${d.roleplayScore}/100</span>` : ""}
           <span class="eyebrow">Blind Unscripted: ${d.blindScore}/100</span>
           ${d.shadowingScore != null ? `<span class="eyebrow emerald">${d.roleplayScore != null ? "Shadowing" : "Pronunciation"}: ${d.shadowingScore}/100</span>` : ""}
