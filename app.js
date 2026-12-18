@@ -47,12 +47,19 @@
       });
     }
     BASE_STAGES.forEach((s) => {
+      if (day && s.key === "writing" && !day.writing) return;
       const copy = { ...s };
-      if (day && s.key === "listening" && day.listening) {
+      if (day && s.key === "grammar" && day.grammar) {
+        const hasCards = (day.grammar.lessons || []).some((l) => l.cards && l.cards.length);
+        if (hasCards) {
+          copy.titleAr = "قناص الجرامر (كروت شرح بالصوت ← اختبار إنجليزي صافي 6 أسئلة قصيرة!)";
+          copy.whyAr = "تفهم كل قاعدة في كارت لوحدها بالصوت والعربي، وبعدها تختبر نفسك إنجليزي صافي بدون عربي!";
+        }
+      } else if (day && s.key === "listening" && day.listening) {
         const memN = (day.listening.memoryDrills || []).length;
         const hasSlow = Boolean(day.listening.conversation && day.listening.conversation.audioSlow);
         copy.titleAr = `${memN} جمل ذاكرة 5 ثواني + محادثة استماع ${hasSlow ? "بسرعتين (0.85x / 1.0x)" : "بالسرعة الحقيقية (1.0x)"}`;
-        copy.whyAr = hasSlow ? "ندرب الودن والذاكرة الأول بوضوح وبعدها على سرعة الامتحان." : "5 جمل بدون كابشن لرفع Listen & Repeat + حوار سريع بالسرعة الحقيقية.";
+        copy.whyAr = hasSlow ? "5 جمل بدون كابشن لرفع Listen & Repeat + حوار بسرعتين (0.85x تسخين و 1.0x امتحان)." : "5 جمل بدون كابشن لرفع Listen & Repeat + حوار سريع بالسرعة الحقيقية.";
       } else if (day && s.key === "speaking" && day.speaking) {
         const tN = (day.speaking.tasks || []).length;
         const hasSh = Boolean(day.speaking.shadowingScript);
@@ -84,6 +91,8 @@
     matchWrongPair: null,
     // Grammar guided state
     grammarRoundIdx: 0,
+    grammarStep: "cards",     // cards | quiz
+    grammarCardIdx: 0,
     grammarRematch: false,
     // Listening guided state
     listenClipIdx: 0,
@@ -152,12 +161,14 @@
         vocabHard: [],
         vocabMatchedSets: [],
         vocabQuiz: {},
+        grammarLearned: [],
         grammarQuiz: {},
         listeningMemory: {},
         listeningConv: {},
         convReplays: 0,
         writing: null,
         speakingChecklist: [],
+        speakingPlayedAudios: [],
       };
     }
     const ds = progress.days[k];
@@ -165,6 +176,8 @@
     if (!ds.clinicListening) ds.clinicListening = {};
     if (!ds.clinicPron) ds.clinicPron = [];
     if (!ds.clinicQuiz) ds.clinicQuiz = {};
+    if (!ds.grammarLearned) ds.grammarLearned = [];
+    if (!ds.speakingPlayedAudios) ds.speakingPlayedAudios = [];
     return ds;
   }
 
@@ -225,7 +238,8 @@
     const lConvTot = day.listening.conversation.questions.length;
     const lDone = lMemAns >= lMemTot && lConvAns >= lConvTot;
 
-    const wDone = Boolean(dState.writing);
+    const hasWriting = Boolean(day.writing);
+    const wDone = hasWriting ? Boolean(dState.writing) : true;
     const spTicked = (dState.speakingChecklist || []).length;
     const spDone = spTicked >= day.speaking.tasks.length;
 
@@ -358,7 +372,7 @@
       `Vocab: ${vOk}/${day.vocab.quiz.length}${vWrong.length ? " | Missed: " + vWrong.join("; ") : ""}`,
       `Grammar: ${gOk}/${day.grammar.quiz.length}${gWrong.length ? " | Missed: " + gWrong.join("; ") : ""}`,
       `Listening: Memory ${lmPass}/${day.listening.memoryDrills.length} • Dialogue ${lcOk}/${day.listening.conversation.questions.length} (replays: ${dState.convReplays || 0})`,
-      wr ? `Email: ${wr.score}% • ${wr.wpm} WPM • ${wr.wordCount}w • Paste:${wr.pasteAttempts || 0}${wr.issues.length ? " | Notes: " + wr.issues.join(" ; ") : ""}` : "Email: Not submitted yet",
+      day.writing ? (wr ? `Email: ${wr.score}% • ${wr.wpm} WPM • ${wr.wordCount}w • Paste:${wr.pasteAttempts || 0}${wr.issues.length ? " | Notes: " + wr.issues.join(" ; ") : ""}` : "Email: Not submitted yet") : "",
       `Speaking Ticked: ${(dState.speakingChecklist || []).length}/${day.speaking.tasks.length}`,
       weakWords.length ? `Weak Words: ${weakWords.join(", ")}` : "Weak Words: None",
       inbox.length ? `Coach Questions: ${inbox.join(" | ")}` : "",
@@ -380,7 +394,7 @@
     const gPct = Math.round((gq.filter((x) => x.correct || x.rematched).length / Math.max(1, day.grammar.quiz.length)) * 100);
     const lPct = Math.round(((lm.filter((x) => x.passed).length + lc.filter((x) => x.correct).length) / Math.max(1, day.listening.memoryDrills.length + day.listening.conversation.questions.length)) * 100);
     const wPct = wr ? wr.score : 0;
-    const total = Math.round((vPct + gPct + lPct + wPct) / 4);
+    const total = day.writing ? Math.round((vPct + gPct + lPct + wPct) / 4) : Math.round((vPct + gPct + lPct) / 3);
 
     if (IS_LOCAL_HOST) {
       await pushSyncNow();
@@ -851,13 +865,14 @@
         ${lrList.map((item) => {
           const rec = dState.clinicListening[item.id];
           const answered = Boolean(rec);
+          const isSilent = Boolean(item.silentExam || fm.silentExamTab1);
           return `
             <div class="quiz-item ${answered ? (rec.correct ? "correct" : "wrong") : ""}">
               <div class="btn-row space-between keep-inline">
                 <span class="eyebrow gold">${escapeHtml(item.questionTag)}</span>
-                <button class="btn btn-gold btn-sm" data-cplay="${escapeHtml(item.audio)}">${escapeHtml(playLabel)}</button>
+                ${isSilent ? `<span class="eyebrow ${answered ? "emerald" : "rose"}">${answered ? "🔓 UNLOCKED" : "🔇 EXAM MODE (NO AUDIO)"}</span>` : `<button class="btn btn-gold btn-sm" data-cplay="${escapeHtml(item.audio)}">${escapeHtml(playLabel)}</button>`}
               </div>
-              <div class="quiz-prompt ar" style="margin-top:10px;">${escapeHtml(item.prompt)}</div>
+              <div class="quiz-prompt ${isSilent ? "" : "ar"}" style="margin-top:10px;">${escapeHtml(item.prompt)}</div>
               <div class="options-grid" style="grid-template-columns:1fr;">
                 ${item.options.map((opt, oi) => {
                   let cls = "opt-btn";
@@ -870,13 +885,14 @@
               </div>
               ${answered ? `
                 <div class="micro-fix ${rec.correct ? "ok" : "err"}">
+                  ${isSilent && item.audio ? `<div style="margin-bottom:8px;"><button class="btn btn-gold btn-sm" data-cplay="${escapeHtml(item.audio)}">🔊 اسمع المثال دلوقتي</button></div>` : ""}
                   <div style="font-size:0.86rem; color:#fff; margin-bottom:6px;">
                     <b>${escapeHtml(revealedLabel)}:</b> "${escapeHtml(item.spokenLine)}"
                   </div>
                   <div style="font-size:0.84rem; color:var(--gold); font-weight:700; margin-bottom:6px;">
                     🔑 Key Clue: ${escapeHtml(item.cluePhrase)}
                   </div>
-                  <div class="ar">${rec.correct ? "✅ لقطت الدليل!" : "💡 شفت الدليل فين؟"} ${escapeHtml(item.earTipAr)}</div>
+                  <div class="ar">${rec.correct ? "✅ ممتاز!" : "💡 شوف الدليل:"} ${escapeHtml(item.earTipAr)}</div>
                 </div>
               ` : ""}
             </div>
@@ -915,7 +931,7 @@
         }).join("")}
         ${prDone >= prList.length ? `
           <div class="btn-row" style="justify-content:flex-end; margin-top:14px;">
-            <button class="btn btn-gold" id="btn-clinic-to-quiz">التالي: ✉️ مراجعة الإيميل + ${fqList.length} فخاخ نهائية →</button>
+            <button class="btn btn-gold" id="btn-clinic-to-quiz">${fm.emailXray ? `التالي: ✉️ مراجعة الإيميل + ${fqList.length} فخاخ نهائية →` : `التالي: ⚡ ${fqList.length} فخاخ سريعة →`}</button>
           </div>
         ` : ""}
       `;
@@ -996,7 +1012,7 @@
         <div class="step-strip">
           <button class="step-chip ${ui.clinicStep === "listening" ? "active" : ""} ${lrDone >= lrList.length ? "done" : ""}" data-cstep="listening">${escapeHtml(fm.tab1LabelAr || `1. 🎧 سمعي Day ${pad2(day.day - 1)}`)} (${lrDone}/${lrList.length})</button>
           <button class="step-chip ${ui.clinicStep === "pron" ? "active" : ""} ${prDone >= prList.length ? "done" : ""}" data-cstep="pron">2. 🗣️ نطق قصير (${prDone}/${prList.length})</button>
-          <button class="step-chip ${ui.clinicStep === "quiz" ? "active" : ""} ${fqDone >= fqList.length ? "done" : ""}" data-cstep="quiz">3. ⚡ اختبار وإيميل (${fqDone}/${fqList.length})</button>
+          <button class="step-chip ${ui.clinicStep === "quiz" ? "active" : ""} ${fqDone >= fqList.length ? "done" : ""}" data-cstep="quiz">${fm.emailXray ? "3. ⚡ اختبار وإيميل" : "3. ⚡ فخاخ سريعة"} (${fqDone}/${fqList.length})</button>
           ${fqWrongIds.length > 0 ? `<button class="step-chip ${ui.clinicStep === "rematch" ? "active" : ""}" style="color:#fda4af;" data-cstep="rematch">🔥 تصحيح (${fqWrongIds.length})</button>` : ""}
         </div>
 
@@ -1201,11 +1217,13 @@
       const arIds = ui.matchOrderAr[activeSet.id];
       const matched = ui.matchMatched[activeSet.id] || [];
       const allMatched = matched.length === setWords.length;
+      const isSilentMatch = Boolean(day.vocab.silentMatch);
+      const useEnTargets = setWords.every((w) => Boolean(w.matchTargetEn));
 
       bodyHtml = `
         <div style="text-align:center; margin-bottom:12px;">
-          <span class="eyebrow emerald">PAIR MATCH • SET ${activeSet.num}</span>
-          <h3 class="ar" style="margin-top:6px;">🎮 وصّل كل كلمة إنجليزي بمعناها العربي (${matched.length}/${setWords.length})</h3>
+          <span class="eyebrow emerald">${isSilentMatch ? "🔇 SILENT MATCH • NO AUDIO" : "PAIR MATCH"} • SET ${activeSet.num}</span>
+          <h3 class="ar" style="margin-top:6px;">${useEnTargets ? `🎮 وصّل الكلمة الإنجليزي بالمعنى/العكس الإنجليزي — بدون صوت ولا عربي! (${matched.length}/${setWords.length})` : `🎮 وصّل كل كلمة إنجليزي بمعناها العربي (${matched.length}/${setWords.length})`}</h3>
         </div>
         <div class="match-board">
           <div class="match-col">
@@ -1214,23 +1232,23 @@
               const isM = matched.includes(w.id);
               const isSel = ui.matchSelEn === w.id;
               const isWr = ui.matchWrongPair && ui.matchWrongPair.en === w.id;
-              return `<button class="match-tile ${isM ? "matched" : ""} ${isSel ? "selected" : ""} ${isWr ? "wrong-flash" : ""}" ${isM ? "disabled" : ""} data-men="${w.id}" data-maudio="${escapeHtml(w.audio)}">${isM ? "✓ " : ""}${escapeHtml(w.word)}</button>`;
+              return `<button class="match-tile ${isM ? "matched" : ""} ${isSel ? "selected" : ""} ${isWr ? "wrong-flash" : ""}" ${isM ? "disabled" : ""} data-men="${w.id}" ${isSilentMatch ? "" : `data-maudio="${escapeHtml(w.audio)}"`}>${isM ? "✓ " : ""}${escapeHtml(w.word)}</button>`;
             }).join("")}
           </div>
           <div class="match-col">
-            <div class="match-col-head ar">المعنى بالعربي</div>
+            <div class="match-col-head ${useEnTargets ? "" : "ar"}">${useEnTargets ? "English Match" : "المعنى بالعربي"}</div>
             ${arIds.map((wid) => {
               const w = setWords.find((x) => x.id === wid);
               const isM = matched.includes(wid);
               const isSel = ui.matchSelAr === wid;
               const isWr = ui.matchWrongPair && ui.matchWrongPair.ar === wid;
-              return `<button class="match-tile ar ${isM ? "matched" : ""} ${isSel ? "selected" : ""} ${isWr ? "wrong-flash" : ""}" ${isM ? "disabled" : ""} data-mar="${wid}">${isM ? "✓ " : ""}${escapeHtml(w.shortAr)}</button>`;
+              return `<button class="match-tile ${useEnTargets ? "" : "ar"} ${isM ? "matched" : ""} ${isSel ? "selected" : ""} ${isWr ? "wrong-flash" : ""}" ${isM ? "disabled" : ""} data-mar="${wid}">${isM ? "✓ " : ""}${escapeHtml(useEnTargets ? w.matchTargetEn : w.shortAr)}</button>`;
             }).join("")}
           </div>
         </div>
         ${allMatched ? `
           <div class="micro-fix ok ar" style="max-width:680px; margin:16px auto; text-align:center;">
-            🔥 <b>عاش!</b> ثبتّت الـ ${setWords.length} كلمات — يلا الاختبار السريع (${setQuiz.length} أسئلة):
+            🔥 <b>عاش!</b> ثبتّت الـ ${setWords.length} كلمات — يلا الاختبار السريع (${setQuiz.length} أسئلة إنجليزي صافي):
             <div style="margin-top:10px;"><button class="btn btn-gold" id="btn-after-match">ابدأ الاختبار السريع →</button></div>
           </div>
         ` : ""}
@@ -1390,7 +1408,7 @@
     });
   }
 
-  // ---------------- STAGE 2: GRAMMAR SNIPER (4 FOCUSED ROUNDS) ----------------
+  // ---------------- STAGE 2: GRAMMAR SNIPER (INTERACTIVE CARDS + SHORT EXAM TRAPS) ----------------
   function renderGrammarStage(root, day, dState) {
     const lessons = day.grammar.lessons;
     const round = lessons[ui.grammarRoundIdx] || lessons[0];
@@ -1398,18 +1416,46 @@
     const roundWrong = roundQuiz.filter((q) => dState.grammarQuiz[q.id] && !dState.grammarQuiz[q.id].correct && !dState.grammarQuiz[q.id].rematched);
     const allRoundAnswered = roundQuiz.every((q) => dState.grammarQuiz[q.id]);
     const list = ui.grammarRematch ? roundWrong : roundQuiz;
+    const hasCards = Boolean(round.cards && round.cards.length);
+    const cards = round.cards || [];
+    if (ui.grammarCardIdx >= cards.length) ui.grammarCardIdx = 0;
+    const cardsDone = cards.filter((c) => (dState.grammarLearned || []).includes(c.id)).length;
+    const quizAnsweredCount = roundQuiz.filter((q) => dState.grammarQuiz[q.id]).length;
 
-    root.innerHTML = `
-      <div class="card">
-        <div class="round-pills">
-          ${lessons.map((l, idx) => {
-            const rq = day.grammar.quiz.filter((q) => q.ruleId === l.id);
-            const ans = rq.filter((q) => dState.grammarQuiz[q.id]).length;
-            const done = ans === rq.length;
-            return `<button class="set-pill ${ui.grammarRoundIdx === idx ? "active" : ""} ${done ? "done" : ""}" data-ground="${idx}"><div class="set-pill-title">${done ? "✓" : "0" + (idx + 1)} • Round ${idx + 1}</div><div class="set-pill-sub">${ans}/${rq.length} traps</div></button>`;
-          }).join("")}
+    let bodyHtml = "";
+    if (hasCards && ui.grammarStep === "cards") {
+      const card = cards[ui.grammarCardIdx] || cards[0];
+      const isLearned = (dState.grammarLearned || []).includes(card.id);
+      bodyHtml = `
+        <div class="flashcard-shell" style="max-width:100%; margin-bottom:14px;">
+          <div class="btn-row space-between keep-inline">
+            <span class="eyebrow gold">RULE CARD ${ui.grammarCardIdx + 1} / ${cards.length}</span>
+            <button class="btn btn-ghost btn-sm" data-gask="${escapeHtml(card.title)}">❓ اشرحهالي</button>
+          </div>
+          <h2 style="margin-top:8px;">${escapeHtml(card.title)}</h2>
+          <div class="vs-grid" style="margin:12px 0;">
+            <div class="vs-box wrong">❌ ${escapeHtml(card.wrongEx)}</div>
+            <div class="vs-box right">✅ ${escapeHtml(card.rightEx)}</div>
+          </div>
+          ${card.audio ? `
+            <div style="margin-bottom:12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-gold btn-sm" data-gplay="${escapeHtml(card.audio)}">🔊 اسمع المثال الصح</button>
+              <span style="font-size:0.88rem; color:#e4e4e7;">"${escapeHtml(card.exampleEn || card.rightEx)}"</span>
+            </div>
+          ` : ""}
+          <div class="ar" style="font-size:0.94rem; color:#f4f4f5; background:var(--surface-2); padding:12px 14px; border-radius:10px; line-height:1.65;">
+            💡 ${escapeHtml(card.explainAr)}
+          </div>
+          <div class="btn-row space-between keep-inline" style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+            <button class="btn btn-ghost btn-sm" id="btn-gc-prev" ${ui.grammarCardIdx === 0 ? "disabled" : ""}>← السابقة</button>
+            <button class="btn ${isLearned ? "btn-success" : "btn-gold"}" id="btn-gc-gotit">
+              ${ui.grammarCardIdx + 1 < cards.length ? "✅ فهمتها — القاعدة التالية →" : "✅ فهمتها — ابدأ الاختبار (إنجليزي صافي) 🎯"}
+            </button>
+          </div>
         </div>
-
+      `;
+    } else {
+      const legacyCardHtml = !hasCards ? `
         <div class="flashcard-shell" style="max-width:100%; margin-bottom:16px;">
           <div class="btn-row space-between keep-inline">
             <span class="eyebrow gold">${escapeHtml(round.badge)}</span>
@@ -1427,17 +1473,21 @@
             </div>
           ` : ""}
         </div>
+      ` : `<div class="hook-box ar" style="margin-bottom:12px;">🔇 <b>وضع امتحان Concentrix:</b> اختبارات قصيرة إنجليزي صافي بدون عربي ولا صوت — الشرح يظهرلك بعد الإجابة!</div>`;
 
+      bodyHtml = `
+        ${legacyCardHtml}
         <div class="btn-row space-between keep-inline" style="margin-bottom:10px;">
           <h3>Instant Traps — Round ${ui.grammarRoundIdx + 1}</h3>
-          ${roundWrong.length > 0 ? `<button class="btn btn-danger btn-sm" id="btn-g-rematch">${ui.grammarRematch ? "Show All 3" : `Fix Mistakes (${roundWrong.length})`}</button>` : ""}
+          ${roundWrong.length > 0 ? `<button class="btn btn-danger btn-sm" id="btn-g-rematch">${ui.grammarRematch ? "Show All" : `🔥 Fix Mistakes (${roundWrong.length})`}</button>` : ""}
         </div>
 
         ${list.map((q, idx) => {
           const rec = ui.grammarRematch ? null : dState.grammarQuiz[q.id];
           const answered = Boolean(rec);
+          const isFixed = Boolean(rec && (rec.correct || rec.rematched));
           return `
-            <div class="quiz-item ${answered ? (rec.correct ? "correct" : "wrong") : ""}">
+            <div class="quiz-item ${answered ? (isFixed ? "correct" : "wrong") : ""}">
               <div class="btn-row space-between keep-inline">
                 <span class="eyebrow">Q${idx + 1}</span>
                 <button class="btn btn-ghost btn-sm" data-gask="${escapeHtml(q.prompt)}">❓ اشرحهالي</button>
@@ -1454,8 +1504,8 @@
                 }).join("")}
               </div>
               ${answered ? `
-                <div class="micro-fix ar ${rec.correct ? "ok" : "err"}">
-                  <div style="font-weight:800; margin-bottom:6px;">${rec.correct ? "✅ قناص! اختارت الصح — بص التفصيل الكامل للـ 4 اختيارات:" : "❌ وقعت في الفخ — بص ليه كل اختيار غلط وإيه الصح:"}</div>
+                <div class="micro-fix ar ${isFixed ? "ok" : "err"}">
+                  <div style="font-weight:800; margin-bottom:6px;">${rec.correct ? "✅ قناص! اختارت الصح — بص التفصيل الكامل:" : rec.rematched ? "✅ صحّحتها في الإعادة! بص التفصيل:" : "❌ وقعت في الفخ — بص ليه كل اختيار غلط وإيه الصح:"}</div>
                   ${q.optionExplainsAr ? `
                     <div style="display:flex; flex-direction:column; gap:6px; margin-top:6px;">
                       ${q.optionExplainsAr.map((ex, ei) => `
@@ -1477,10 +1527,48 @@
             <button class="btn btn-gold" id="btn-next-ground">Round ${ui.grammarRoundIdx + 2} →</button>
           </div>
         ` : ""}
+      `;
+    }
+
+    root.innerHTML = `
+      <div class="card">
+        <div class="round-pills">
+          ${lessons.map((l, idx) => {
+            const rq = day.grammar.quiz.filter((q) => q.ruleId === l.id);
+            const ans = rq.filter((q) => dState.grammarQuiz[q.id]).length;
+            const done = ans === rq.length;
+            return `<button class="set-pill ${ui.grammarRoundIdx === idx ? "active" : ""} ${done ? "done" : ""}" data-ground="${idx}"><div class="set-pill-title">${done ? "✓" : "0" + (idx + 1)} • Round ${idx + 1}</div><div class="set-pill-sub">${ans}/${rq.length} traps</div></button>`;
+          }).join("")}
+        </div>
+        ${hasCards ? `
+          <div class="step-strip">
+            <button class="step-chip ${ui.grammarStep === "cards" ? "active" : ""} ${cardsDone >= cards.length ? "done" : ""}" data-gstep="cards">1. 💡 كروت الشرح (${cardsDone}/${cards.length})</button>
+            <button class="step-chip ${ui.grammarStep === "quiz" ? "active" : ""} ${quizAnsweredCount >= roundQuiz.length ? "done" : ""}" data-gstep="quiz">2. 🎯 الاختبار الصامت (${quizAnsweredCount}/${roundQuiz.length})</button>
+          </div>
+        ` : ""}
+        ${bodyHtml}
       </div>
     `;
 
-    root.querySelectorAll("[data-ground]").forEach((b) => b.addEventListener("click", () => { ui.grammarRoundIdx = Number(b.dataset.ground); ui.grammarRematch = false; renderFocusedStage(); }));
+    root.querySelectorAll("[data-ground]").forEach((b) => b.addEventListener("click", () => {
+      ui.grammarRoundIdx = Number(b.dataset.ground); ui.grammarStep = "cards"; ui.grammarCardIdx = 0; ui.grammarRematch = false; renderFocusedStage();
+    }));
+    root.querySelectorAll("[data-gstep]").forEach((b) => b.addEventListener("click", () => {
+      ui.grammarStep = b.dataset.gstep; ui.grammarRematch = false; renderFocusedStage();
+    }));
+    root.querySelectorAll("[data-gplay]").forEach((b) => b.addEventListener("click", () => playOneShotAudio(b.dataset.gplay)));
+    const gcPrev = $("btn-gc-prev");
+    if (gcPrev) gcPrev.addEventListener("click", () => { ui.grammarCardIdx = Math.max(0, ui.grammarCardIdx - 1); renderFocusedStage(); });
+    const gcGot = $("btn-gc-gotit");
+    if (gcGot) gcGot.addEventListener("click", () => {
+      const card = cards[ui.grammarCardIdx];
+      if (card && !dState.grammarLearned.includes(card.id)) dState.grammarLearned.push(card.id);
+      scheduleSync(false);
+      if (ui.grammarCardIdx + 1 < cards.length) ui.grammarCardIdx++;
+      else ui.grammarStep = "quiz";
+      renderFocusedStage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     const grBtn = $("btn-g-rematch");
     if (grBtn) grBtn.addEventListener("click", () => { ui.grammarRematch = !ui.grammarRematch; renderFocusedStage(); });
     root.querySelectorAll("[data-gask]").forEach((b) => b.addEventListener("click", () => openCoachModal("Grammar", b.dataset.gask)));
@@ -1489,8 +1577,12 @@
       const q = day.grammar.quiz.find((x) => x.id === qid);
       const isCorrect = oi === q.answer;
       if (rematch) {
-        if (isCorrect) { dState.grammarQuiz[qid].rematched = true; ui.grammarRematch = false; showToast("✅ تم التصحيح!"); }
-        else showToast("❌ جرّب تاني!");
+        if (isCorrect) {
+          dState.grammarQuiz[qid].rematched = true;
+          const remaining = roundQuiz.filter((x) => dState.grammarQuiz[x.id] && !dState.grammarQuiz[x.id].correct && !dState.grammarQuiz[x.id].rematched).length;
+          if (remaining === 0) { ui.grammarRematch = false; showToast("🎉 قفّلت كل غلطات الجولة!"); }
+          else showToast(`✅ صح! باقي ${remaining} بس`);
+        } else showToast("❌ جرّب تاني!");
       } else {
         dState.grammarQuiz[qid] = { id: qid, ruleId: q.ruleId, pickedIdx: oi, pickedText: q.options[oi], correctText: q.options[q.answer], correct: isCorrect, rematched: false };
       }
@@ -1498,7 +1590,7 @@
       renderFocusedStage();
     }));
     const nextGr = $("btn-next-ground");
-    if (nextGr) nextGr.addEventListener("click", () => { ui.grammarRoundIdx++; ui.grammarRematch = false; renderFocusedStage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (nextGr) nextGr.addEventListener("click", () => { ui.grammarRoundIdx++; ui.grammarStep = "cards"; ui.grammarCardIdx = 0; ui.grammarRematch = false; renderFocusedStage(); window.scrollTo({ top: 0, behavior: "smooth" }); });
   }
 
   // ---------------- STAGE 3: LISTENING & 5S MEMORY ----------------
@@ -1792,6 +1884,7 @@
   function renderSpeakingStage(root, day, dState) {
     const sp = day.speaking;
     const checked = dState.speakingChecklist || [];
+    const played = dState.speakingPlayedAudios || [];
     root.innerHTML = `
       <div class="card">
         <span class="eyebrow gold">FINAL STAGE • VOICE RECORDING PACK</span>
@@ -1802,7 +1895,7 @@
             <div class="lesson-card">
               <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(a.title)}</div>
               <div class="ar muted" style="font-size:0.82rem; margin:4px 0 8px;">${escapeHtml(a.descAr)}</div>
-              <audio class="native-audio" controls preload="none" src="${escapeHtml(a.src)}"></audio>
+              <audio class="native-audio" controls preload="none" src="${escapeHtml(a.src)}" data-spaudio="${escapeHtml(a.id)}"></audio>
             </div>
           `).join("")}
         </div>
@@ -1812,14 +1905,36 @@
           <div class="transcript-box" style="margin-top:8px;">"${escapeHtml(sp.shadowingScript)}"</div>
         </details>` : ""}
         <h3 style="margin-bottom:10px;">✅ Recording Checklist</h3>
-        ${sp.tasks.map((t) => `
-          <label class="checklist-item">
-            <input type="checkbox" data-spcheck="${t.num}" ${checked.includes(t.num) ? "checked" : ""} />
-            <div><div style="font-weight:800; font-size:0.92rem;">${escapeHtml(t.title)}</div><div class="ar muted" style="font-size:0.84rem;">${escapeHtml(t.descAr)}</div></div>
-          </label>
-        `).join("")}
+        ${sp.tasks.map((t) => {
+          const locked = Boolean(t.requireListenAudioId && !played.includes(t.requireListenAudioId));
+          return `
+          <label class="checklist-item" data-sptaskwrap="${t.num}" style="${locked ? "opacity:0.75;" : ""}">
+            <input type="checkbox" data-spcheck="${t.num}" data-reqaudio="${escapeHtml(t.requireListenAudioId || "")}" ${checked.includes(t.num) ? "checked" : ""} ${locked ? "disabled" : ""} />
+            <div>
+              <div style="font-weight:800; font-size:0.92rem;">${escapeHtml(t.title)}</div>
+              ${locked ? `<div class="ar" data-splock="${t.num}" style="font-size:0.8rem; color:#fda4af; font-weight:700; margin:3px 0;">🔒 اسمع التراك المطلوب الأول فوق عشان تتفتح المهمة دي!</div>` : ""}
+              <div class="ar muted" style="font-size:0.84rem;">${escapeHtml(t.descAr)}</div>
+            </div>
+          </label>`;
+        }).join("")}
       </div>
     `;
+    root.querySelectorAll("[data-spaudio]").forEach((aud) => aud.addEventListener("play", () => {
+      const aid = aud.dataset.spaudio;
+      if (!dState.speakingPlayedAudios.includes(aid)) {
+        dState.speakingPlayedAudios.push(aid);
+        scheduleSync(true);
+        root.querySelectorAll(`input[data-reqaudio="${aid}"]`).forEach((cb) => {
+          cb.disabled = false;
+          const n = cb.dataset.spcheck;
+          const wrap = root.querySelector(`[data-sptaskwrap="${n}"]`);
+          if (wrap) wrap.style.opacity = "1";
+          const lk = root.querySelector(`[data-splock="${n}"]`);
+          if (lk) lk.remove();
+        });
+        showToast("🔓 تمام! سمعت التراك — المهمة اتفتحت!");
+      }
+    }));
     root.querySelectorAll("[data-spcheck]").forEach((cb) => cb.addEventListener("change", () => {
       const n = Number(cb.dataset.spcheck);
       if (cb.checked) { if (!dState.speakingChecklist.includes(n)) dState.speakingChecklist.push(n); }
@@ -1840,9 +1955,9 @@
         </div>
         <h1>${escapeHtml(d.title)}</h1>
         <div class="btn-row keep-inline" style="margin-bottom:10px;">
-          <span class="eyebrow gold">Roleplay: ${d.roleplayScore}/100</span>
+          ${d.roleplayScore != null ? `<span class="eyebrow gold">Roleplay: ${d.roleplayScore}/100</span>` : ""}
           <span class="eyebrow">Blind Unscripted: ${d.blindScore}/100</span>
-          ${d.shadowingScore ? `<span class="eyebrow emerald">Shadowing: ${d.shadowingScore}/100</span>` : ""}
+          ${d.shadowingScore != null ? `<span class="eyebrow emerald">${d.roleplayScore != null ? "Shadowing" : "Pronunciation"}: ${d.shadowingScore}/100</span>` : ""}
         </div>
         <p class="ar muted" style="color:#e4e4e7; margin-bottom:14px;">${escapeHtml(d.summaryAr)}</p>
         <div class="grid-2">
@@ -1934,7 +2049,7 @@
             <div style="margin-bottom:10px;">
               <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:700;">
                 <span>Day ${pad2(d.day)} (${escapeHtml(d.date)})</span>
-                <span>RP <b style="color:#6ee7b7;">${d.roleplayScore}</b> • Blind <b style="color:var(--gold);">${d.blindScore}</b></span>
+                <span>${d.roleplayScore != null ? `RP <b style="color:#6ee7b7;">${d.roleplayScore}</b> • ` : ""}Blind <b style="color:var(--gold);">${d.blindScore}</b></span>
               </div>
               <div class="bar-track"><div class="bar-fill" style="width:${d.blindScore}%;"></div></div>
             </div>
