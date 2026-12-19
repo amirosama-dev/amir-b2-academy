@@ -137,9 +137,16 @@
 
   function highlightWord(sentence, word) {
     const safe = escapeHtml(sentence);
-    const stem = escapeHtml(word).slice(0, Math.max(4, word.length - 1));
-    const rx = new RegExp(`(\\b${stem}[a-z]*\\b)`, "i");
-    return safe.replace(rx, "<mark>$1</mark>");
+    const cleaned = String(word || "").replace(/\(.*?\)/g, "").trim();
+    if (!cleaned) return safe;
+    const stemRaw = cleaned.slice(0, Math.max(4, cleaned.length - 1));
+    const stemEsc = escapeHtml(stemRaw).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    try {
+      const rx = new RegExp(`(\\b${stemEsc}[a-z]*\\b)`, "i");
+      return safe.replace(rx, "<mark>$1</mark>");
+    } catch (_) {
+      return safe;
+    }
   }
 
   function showToast(msg) {
