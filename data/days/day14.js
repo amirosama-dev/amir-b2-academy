@@ -92,7 +92,7 @@
         },
       ],
 
-      pronClips: [
+      pronDrills: [
         {
           id: "d14pr1",
           tag: "FORM B #4 • 43% -> 90%+ FIX!",
@@ -545,9 +545,7 @@
 
     // ---------------- STAGE 4: BLIND FORMAL L&R + INFERENCE/ATTITUDE DIALOGUE ----------------
     listening: {
-      memoryTitle: "Blind 5s Memory: Formal Form B Sentences (Live Caption OFF!)",
-      memorySubtitleAr: "🔇 اقفل Live Caption! 5 جمل رسمية من أصعب جمل Form B — قسّم كل جملة 2–3 Chunks ورددها بصوت عالي!",
-      memoryClips: [
+      memoryDrills: [
         {
           id: "mem28", audio: "audio/day14/memory/m28.mp3", voiceTag: "US Female • 9 words",
           fullText: "Repaying your debt on time makes you trustworthy.",
