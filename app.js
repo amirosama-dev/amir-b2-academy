@@ -556,21 +556,49 @@
   }
 
   // ---------------- TOP BAR & MODAL BINDINGS ----------------
+  function leaveInterviewLabIfActive() {
+    if (window.stopHRInterviewLab) window.stopHRInterviewLab();
+  }
   $("brand-home-btn").addEventListener("click", () => {
     stopWritingTimer();
+    leaveInterviewLabIfActive();
     ui.mode = "day-home";
     ui.activeStageKey = null;
+    if (window.location.hash === "#interview") history.replaceState(null, "", window.location.pathname + window.location.search);
     renderApp();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+  if ($("btn-mode-bootcamp")) {
+    $("btn-mode-bootcamp").addEventListener("click", () => {
+      stopWritingTimer();
+      leaveInterviewLabIfActive();
+      ui.mode = "day-home";
+      ui.activeStageKey = null;
+      if (window.location.hash === "#interview") history.replaceState(null, "", window.location.pathname + window.location.search);
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+  if ($("btn-mode-interview")) {
+    $("btn-mode-interview").addEventListener("click", () => {
+      stopWritingTimer();
+      ui.mode = "interview-lab";
+      ui.activeStageKey = null;
+      if (window.location.hash !== "#interview") history.replaceState(null, "", "#interview");
+      renderApp();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
   $("btn-open-vault").addEventListener("click", () => {
     stopWritingTimer();
+    leaveInterviewLabIfActive();
     ui.mode = ui.mode === "vault" ? "day-home" : "vault";
     renderApp();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
   $("btn-open-analytics").addEventListener("click", () => {
     stopWritingTimer();
+    leaveInterviewLabIfActive();
     ui.mode = ui.mode === "analytics" ? "day-home" : "analytics";
     renderApp();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -666,7 +694,23 @@
   function renderApp() {
     $("btn-open-vault").classList.toggle("active", ui.mode === "vault");
     $("btn-open-analytics").classList.toggle("active", ui.mode === "analytics");
+    if ($("btn-mode-bootcamp")) $("btn-mode-bootcamp").classList.toggle("active", ui.mode !== "interview-lab");
+    if ($("btn-mode-interview")) $("btn-mode-interview").classList.toggle("active", ui.mode === "interview-lab");
     renderTopRoadmapRail();
+
+    if (ui.mode === "interview-lab" && window.renderHRInterviewLab) {
+      window.renderHRInterviewLab($("main-root"), {
+        showToast,
+        onBackToBootcamp: () => {
+          ui.mode = "day-home";
+          ui.activeStageKey = null;
+          if (window.location.hash === "#interview") history.replaceState(null, "", window.location.pathname + window.location.search);
+          renderApp();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        },
+      });
+      return;
+    }
 
     if (ui.mode === "day-home") renderDayHome();
     else if (ui.mode === "stage") renderFocusedStage();
@@ -2124,5 +2168,6 @@
     }));
   }
 
+  if (window.location.hash === "#interview") ui.mode = "interview-lab";
   initLiveSync();
 })();
