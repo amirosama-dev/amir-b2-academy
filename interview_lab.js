@@ -13,7 +13,9 @@
   const HR_STORAGE_KEY = "amir_hr_interview_lab_v1";
 
   const hrState = {
-    tab: "mock1",              // mock1 | sniper | quiz | coreBank
+    tab: "recruiterPack",      // recruiterPack | mock1 | sniper | quiz | coreBank
+    activeSprint: 1,           // 1 | 2 | 3
+    activeRpId: "rp01",
     activeQid: "q1",
     activeCoreQid: "q6",
     sniperFilter: "all",       // all | grammar | pron | hr
@@ -37,6 +39,7 @@
     quizAnswers: {},           // { hrq1: { chosen, firstChosen, correct } }
     questionDrilled: [],       // ["q1", ...]
     tryTicks: {},              // { q1: [0, 1, ...] }
+    recruiterRecorded: [],     // ["rp01", ...]
   };
 
   function loadHrProgress() {
@@ -49,6 +52,7 @@
           quizAnswers: parsed.quizAnswers && typeof parsed.quizAnswers === "object" ? parsed.quizAnswers : {},
           questionDrilled: Array.isArray(parsed.questionDrilled) ? parsed.questionDrilled : [],
           tryTicks: parsed.tryTicks && typeof parsed.tryTicks === "object" ? parsed.tryTicks : {},
+          recruiterRecorded: Array.isArray(parsed.recruiterRecorded) ? parsed.recruiterRecorded : [],
         };
       }
     } catch (_) {}
@@ -128,12 +132,21 @@
     const qCorrect = qIds.filter((id) => hrProgress.quizAnswers[id] && hrProgress.quizAnswers[id].correct).length;
     const qAns = qIds.filter((id) => hrProgress.quizAnswers[id]).length;
     const drilled = hrProgress.questionDrilled.map((id) => id.toUpperCase()).join(", ") || "None yet";
+    const rp = window.HR_RECRUITER_PACK;
+    let rpLine = "";
+    if (rp && rp.questions) {
+      const s1 = rp.questions.filter((q) => q.sprint === 1 && hrProgress.recruiterRecorded.includes(q.id)).length;
+      const s2 = rp.questions.filter((q) => q.sprint === 2 && hrProgress.recruiterRecorded.includes(q.id)).length;
+      const s3 = rp.questions.filter((q) => q.sprint === 3 && hrProgress.recruiterRecorded.includes(q.id)).length;
+      rpLine = `Recruiter Pack Recorded (${hrProgress.recruiterRecorded.length}/${rp.questions.length}): Sprint 1 (${s1}/8) • Sprint 2 (${s2}/8) • Sprint 3 (${s3}/8)`;
+    }
     return [
       "AMIR HR INTERVIEW LAB — PROGRESS REPORT",
+      rpLine,
       `Sniper "You MUST Use" Mastered: ${mastered}/${totalSniper}`,
       `Pure-EN HR Trap Quiz: ${qCorrect}/${data.quiz.length} (answered ${qAns}/${data.quiz.length})`,
       `Blind-Try Drilled Questions (${hrProgress.questionDrilled.length}/${data.questions.length}): ${drilled}`,
-    ].join("\n");
+    ].filter(Boolean).join("\n");
   }
 
   loadHrProgress();
@@ -156,12 +169,14 @@
     const mMastered = hrProgress.sniperMastered.length;
     const qTotal = data.quiz.length;
     const qCorrect = data.quiz.filter((q) => hrProgress.quizAnswers[q.id] && hrProgress.quizAnswers[q.id].correct).length;
-    const drilledMockCount = data.questions.filter((q) => q.group === "mock1" && hrProgress.questionDrilled.includes(q.id)).length;
+    const rpData = window.HR_RECRUITER_PACK;
+    const rpTotal = rpData && rpData.questions ? rpData.questions.length : 24;
+    const rpDone = hrProgress.recruiterRecorded.length;
 
     root.innerHTML = `
       <div class="card card-luxury hr-hero-card">
         <div class="btn-row space-between keep-inline" style="margin-bottom:8px;">
-          <span class="eyebrow gold">🎙️ SEPARATE HR INTERVIEW STUDIO • ZERO SCRIPTS</span>
+          <span class="eyebrow gold">🎙️ SEPARATE HR INTERVIEW STUDIO • FRI → SUN 10 AM</span>
           <button class="btn btn-ghost btn-sm" id="btn-hr-back-bootcamp">← العودة لمعسكر الـ 21 يوم</button>
         </div>
         <h1>${esc(data.meta.title)}</h1>
@@ -169,9 +184,14 @@
 
         <div class="hr-score-strip">
           <div class="hr-stat-box">
-            <div class="hr-stat-lbl">Mock #1 Score (${esc(data.meta.mockDate)})</div>
-            <div class="hr-stat-val rose">${data.meta.mockScore} / 100</div>
-            <div class="hr-stat-sub">Target: ${data.meta.targetScore}+ ACCEPTED B2</div>
+            <div class="hr-stat-lbl">Recruiter Pack (Sun 10 AM)</div>
+            <div class="hr-stat-val sky">${rpDone} / ${rpTotal}</div>
+            <div class="hr-stat-sub">Recorded &amp; Ready to Send</div>
+          </div>
+          <div class="hr-stat-box">
+            <div class="hr-stat-lbl">Mock #1 Retry Score</div>
+            <div class="hr-stat-val emerald">78 / 100</div>
+            <div class="hr-stat-sub">Up +12.6 pts → Target 82+</div>
           </div>
           <div class="hr-stat-box">
             <div class="hr-stat-lbl">You MUST Use Mastered</div>
@@ -182,11 +202,6 @@
             <div class="hr-stat-lbl">Pure-EN Trap Quiz</div>
             <div class="hr-stat-val emerald">${qCorrect} / ${qTotal}</div>
             <div class="hr-stat-sub">Zero Arabic Test Mode</div>
-          </div>
-          <div class="hr-stat-box">
-            <div class="hr-stat-lbl">Mock #1 Blind Tries</div>
-            <div class="hr-stat-val sky">${drilledMockCount} / 5</div>
-            <div class="hr-stat-sub">10s Prep → 60s Speak</div>
           </div>
         </div>
 
@@ -204,7 +219,8 @@
         </div>
       </div>
 
-      <div class="hr-subnav" role="tablist">
+      <div class="hr-subnav hr-subnav-5" role="tablist">
+        <button class="hr-subnav-btn ${hrState.tab === "recruiterPack" ? "active" : ""}" data-hrtab="recruiterPack">🎯 Recruiter Sheet (${rpDone}/${rpTotal})</button>
         <button class="hr-subnav-btn ${hrState.tab === "mock1" ? "active" : ""}" data-hrtab="mock1">📋 Mock #1 Audit (Q1–Q5)</button>
         <button class="hr-subnav-btn ${hrState.tab === "sniper" ? "active" : ""}" data-hrtab="sniper">⚡ You MUST Use (${mMastered}/${data.sniperFixes.length})</button>
         <button class="hr-subnav-btn ${hrState.tab === "quiz" ? "active" : ""}" data-hrtab="quiz">🧪 Pure-EN Trap Quiz (${qCorrect}/${qTotal})</button>
@@ -242,11 +258,335 @@
     });
 
     const bodyEl = root.querySelector("#hr-tab-body");
-    if (hrState.tab === "mock1") renderQuestionStudio(bodyEl, data, "mock1", root, helpers);
+    if (hrState.tab === "recruiterPack") renderRecruiterPackTab(bodyEl, root, helpers);
+    else if (hrState.tab === "mock1") renderQuestionStudio(bodyEl, data, "mock1", root, helpers);
     else if (hrState.tab === "coreBank") renderQuestionStudio(bodyEl, data, "coreBank", root, helpers);
     else if (hrState.tab === "sniper") renderSniperBoard(bodyEl, data, root, helpers);
     else if (hrState.tab === "quiz") renderTrapQuiz(bodyEl, data, root, helpers);
   };
+
+  // ---------------- TAB 0: RECRUITER INTERVIEW PACK (24 QS • 3 SPRINTS) ----------------
+  function renderRecruiterPackTab(bodyEl, root, helpers) {
+    const pack = window.HR_RECRUITER_PACK;
+    const showToast = (helpers && helpers.showToast) || function () {};
+    if (!pack || !pack.questions) return;
+
+    const sprints = pack.meta.sprints;
+    const sprintQs = pack.questions.filter((q) => q.sprint === hrState.activeSprint);
+    let q = sprintQs.find((x) => x.id === hrState.activeRpId);
+    if (!q) {
+      q = sprintQs[0];
+      hrState.activeRpId = q.id;
+    }
+
+    const totalDone = hrProgress.recruiterRecorded.length;
+    const totalPct = Math.round((totalDone / pack.questions.length) * 100);
+    const isRecorded = hrProgress.recruiterRecorded.includes(q.id);
+    const recUrl = hrState.recBlobUrls[q.id] || "";
+    const modelSrc = hrState.modelSpeed === "slow" ? q.modelAudioSlow : q.modelAudioNat;
+    const curGlobalIdx = pack.questions.findIndex((x) => x.id === q.id);
+    const nextQ = pack.questions[curGlobalIdx + 1] || null;
+
+    const phaseLabel =
+      hrState.blindPhase === "prep" ? "🧠 10s SILENT PREP — رتب النقط في دماغك بس!"
+      : hrState.blindPhase === "speak" ? "🎙️ SPEAK NOW! — سجّل إجابتك على الموبايل أو هنا (45 ثانية)"
+      : hrState.blindPhase === "done" ? "✅ الوقت خلص! علّم على السؤال جاهز للإرسال وادخل عاللي بعده"
+      : "جاهز؟ اضغط ابدأ التايمر (10ث تحضير ← 45ث كلام) وسجّلها على الموبايل!";
+
+    const timerText =
+      hrState.blindPhase === "idle" ? "00:10"
+      : hrState.blindPhase === "done" ? "00:00"
+      : formatSec(hrState.blindLeftSec);
+
+    bodyEl.innerHTML = `
+      <div class="card" style="margin-bottom:14px;">
+        <div class="btn-row space-between keep-inline" style="margin-bottom:6px;">
+          <span class="eyebrow gold">🎯 ${esc(pack.meta.deadlineLabel)}</span>
+          <span class="eyebrow emerald">${totalDone} / ${pack.questions.length} Recorded (${totalPct}%)</span>
+        </div>
+        <p class="ar muted" style="font-size:0.84rem; margin-bottom:10px;">${esc(pack.meta.subtitleAr)}</p>
+        <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" style="width:${totalPct}%;"></div></div>
+
+        <div class="hr-sprint-grid">
+          ${sprints.map((sp) => {
+            const list = pack.questions.filter((x) => x.sprint === sp.id);
+            const doneCount = list.filter((x) => hrProgress.recruiterRecorded.includes(x.id)).length;
+            return `
+              <button class="hr-sprint-btn ${hrState.activeSprint === sp.id ? "active" : ""} ${doneCount === list.length ? "completed" : ""}" data-rpsprint="${sp.id}">
+                <div class="btn-row space-between keep-inline" style="width:100%;">
+                  <span style="font-weight:900; font-size:0.8rem;">${sp.badge}</span>
+                  <span class="hr-score-chip ${doneCount === list.length ? "good" : "mid"}">${doneCount}/${list.length}</span>
+                </div>
+                <div class="ar" style="font-weight:800; font-size:0.84rem; color:#fff; margin-top:4px;">${esc(sp.label)}</div>
+                <div class="ar muted" style="font-size:0.74rem; margin-top:2px;">${esc(sp.subAr)}</div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="hr-q-pills">
+        ${sprintQs.map((item) => {
+          const done = hrProgress.recruiterRecorded.includes(item.id);
+          return `
+            <button class="hr-q-pill ${item.id === q.id ? "active" : ""} ${done ? "drilled" : ""}" data-rpq="${item.id}">
+              <span class="hr-q-pill-top">
+                <b>Q${item.num}</b>
+                <span class="hr-score-chip ${done ? "good" : "mid"}">${done ? "✓ مسجّل" : "لسه"}</span>
+              </span>
+              <span class="hr-q-pill-title">${esc(item.shortTitle)}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="card card-luxury">
+        <div class="btn-row space-between keep-inline" style="margin-bottom:8px;">
+          <span class="eyebrow gold">SPRINT ${q.sprint} • Q${q.num} / ${pack.questions.length} • ${esc(q.category)}</span>
+          <button class="btn ${isRecorded ? "btn-success" : "btn-ghost"} btn-sm" id="btn-rp-toggle-rec-top">
+            ${isRecorded ? "✅ سجّلتها على الموبايل" : "☐ علّم إنك سجّلتها"}
+          </button>
+        </div>
+
+        <div class="hr-question-box">
+          <div class="btn-row space-between keep-inline" style="margin-bottom:8px;">
+            <span style="font-size:0.78rem; font-weight:800; color:var(--sky); letter-spacing:0.6px;">🎧 RECRUITER ASKS YOU:</span>
+            <button class="btn btn-gold btn-sm" id="btn-rp-play-hr">🔊 اسمع السؤال</button>
+          </div>
+          <div style="font-size:1.02rem; font-weight:700; color:#fff; line-height:1.55;">"${esc(q.hrQuestion)}"</div>
+          <div class="ar muted" style="font-size:0.84rem; color:#fde68a; margin-top:8px;">💡 ${esc(q.meaningAr)}</div>
+        </div>
+
+        <div class="hr-watchout-box ar">
+          <b>⚠️ ركّز قبل ما تسجّل:</b> ${esc(q.watchOutAr)}
+        </div>
+
+        <div class="hr-mode-banner">
+          <div>
+            <div style="font-weight:800; color:#fff; font-size:0.94rem;">${hrState.blindMode ? "🎯 وضع التجربة العمياء (النص مخفي — سجّل من دماغك!)" : "📚 اسمع إجابة B2 الأول، وبعدها جرّب بدون نص!"}</div>
+            <div class="ar muted" style="font-size:0.8rem;">${hrState.blindMode ? "خد 10 ثواني رتب النقط وسجّل فويس نوت على موبايلك عشان تبعتهولي في أي وقت!" : "اسمعها بـ 0.85x و 1.0x عشان تلقط النطق، وبعدين اخفي النص واتكلم بطريقتك."}</div>
+          </div>
+          <button class="btn ${hrState.blindMode ? "btn-ghost" : "btn-gold"}" id="btn-rp-toggle-blind">
+            ${hrState.blindMode ? "📖 رجّع إجابة B2" : "🎙️ اخفي النص وسجّل (Blind Try) →"}
+          </button>
+        </div>
+
+        ${hrState.blindMode ? `
+          <div class="hr-blind-box">
+            <div class="eyebrow gold" style="margin-bottom:8px;">🧠 MENTAL BULLETS ONLY (NO SCRIPT!)</div>
+            <div class="hr-bullets-grid">
+              ${q.mentalBullets.map((b) => `<div class="hr-bullet-chip">${esc(b)}</div>`).join("")}
+            </div>
+
+            <div class="hr-timer-panel ${hrState.blindPhase}">
+              <div class="hr-timer-clock" id="hr-blind-clock">${timerText}</div>
+              <div class="ar" id="hr-blind-phase-lbl" style="font-size:0.88rem; font-weight:700; color:#fff; margin-top:4px;">${phaseLabel}</div>
+
+              <div class="btn-row keep-inline" style="justify-content:center; margin-top:12px;">
+                <button class="btn btn-gold" id="btn-rp-blind-start">⏱️ 10ث تحضير ← 45ث كلام</button>
+                <button class="btn btn-ghost" id="btn-rp-blind-skip">🎙️ اتكلم فوراً (45ث)</button>
+                ${hrState.blindPhase !== "idle" ? `<button class="btn btn-ghost" id="btn-rp-blind-reset">↺ إعادة</button>` : ""}
+              </div>
+
+              <div class="hr-self-rec-bar">
+                <button class="btn ${hrState.isRecording ? "btn-rose" : "btn-secondary"} btn-sm" id="btn-rp-self-rec">
+                  ${hrState.isRecording ? "⏹ وقّف التسجيل واسمع صوتك" : "🎙️ سجّل صوتك هنا واسمع نفسك (اختياري)"}
+                </button>
+                <span class="ar muted" style="font-size:0.76rem;">أو سجّلها في Voice Recorder على تليفونك وابعتلي الريكوردات في الشات وقت ما تفضى!</span>
+              </div>
+
+              ${recUrl ? `
+                <div class="hr-playback-box">
+                  <div class="ar" style="font-size:0.8rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🎧 تسجيلك الأخير لـ Q${q.num}:</div>
+                  <audio controls src="${recUrl}" style="width:100%;"></audio>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        ` : `
+          <div class="hr-model-card" style="margin-top:0;">
+            <span class="eyebrow emerald">🎙️ B2 MODEL ANSWER (TAILORED TO AMIR • 35–55s)</span>
+            <div class="speed-toggle-bar" style="margin-top:10px;">
+              <button class="speed-btn ${hrState.modelSpeed === "slow" ? "active" : ""}" data-rpmspeed="slow">🐢 0.85x Slow (سماع النطق واضح)</button>
+              <button class="speed-btn ${hrState.modelSpeed === "nat" ? "active" : ""}" data-rpmspeed="nat">⚡ 1.0x Natural B2 (سرعة الإنترفيو)</button>
+            </div>
+            <audio class="native-audio" controls preload="none" src="${esc(modelSrc)}" style="width:100%; margin:8px 0 12px;"></audio>
+            <div class="hr-model-text">${highlightPhrases(q.modelText, q.modelHighlights)}</div>
+          </div>
+        `}
+
+        <div class="btn-row space-between keep-inline" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <button class="btn ${isRecorded ? "btn-success" : "btn-gold"}" id="btn-rp-mark-done">
+            ${isRecorded ? "✅ سجّلتها وجاهزة للكوتش!" : "✅ علّم إنك سجّلت Q" + q.num}
+          </button>
+          ${nextQ ? `<button class="btn btn-ghost" id="btn-rp-next-q">السؤال التالي (Q${nextQ.num}) →</button>` : `<span class="eyebrow emerald">🏆 آخر سؤال في الورقة!</span>`}
+        </div>
+      </div>
+    `;
+
+    bodyEl.querySelectorAll("[data-rpsprint]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopBlindTimerAndRec();
+        hrState.blindMode = false;
+        hrState.blindPhase = "idle";
+        hrState.activeSprint = Number(btn.dataset.rpsprint);
+        const firstInSprint = pack.questions.find((x) => x.sprint === hrState.activeSprint);
+        if (firstInSprint) hrState.activeRpId = firstInSprint.id;
+        window.renderHRInterviewLab(root, helpers);
+      });
+    });
+
+    bodyEl.querySelectorAll("[data-rpq]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopBlindTimerAndRec();
+        hrState.blindMode = false;
+        hrState.blindPhase = "idle";
+        hrState.activeRpId = btn.dataset.rpq;
+        window.renderHRInterviewLab(root, helpers);
+      });
+    });
+
+    bodyEl.querySelector("#btn-rp-play-hr").addEventListener("click", () => playClip(q.hrAudio, showToast));
+
+    function toggleRecorded() {
+      if (hrProgress.recruiterRecorded.includes(q.id)) {
+        hrProgress.recruiterRecorded = hrProgress.recruiterRecorded.filter((x) => x !== q.id);
+      } else {
+        hrProgress.recruiterRecorded.push(q.id);
+        showToast(`✅ Q${q.num} متعلّم إنها اتسجلت وجاهزة للإرسال!`);
+      }
+      saveHrProgress();
+      window.renderHRInterviewLab(root, helpers);
+    }
+
+    bodyEl.querySelector("#btn-rp-toggle-rec-top").addEventListener("click", toggleRecorded);
+    bodyEl.querySelector("#btn-rp-mark-done").addEventListener("click", toggleRecorded);
+
+    bodyEl.querySelector("#btn-rp-toggle-blind").addEventListener("click", () => {
+      stopBlindTimerAndRec();
+      hrState.blindMode = !hrState.blindMode;
+      hrState.blindPhase = "idle";
+      hrState.blindLeftSec = 10;
+      window.renderHRInterviewLab(root, helpers);
+    });
+
+    const nextBtn = bodyEl.querySelector("#btn-rp-next-q");
+    if (nextBtn && nextQ) {
+      nextBtn.addEventListener("click", () => {
+        stopBlindTimerAndRec();
+        hrState.blindMode = false;
+        hrState.blindPhase = "idle";
+        hrState.activeSprint = nextQ.sprint;
+        hrState.activeRpId = nextQ.id;
+        window.renderHRInterviewLab(root, helpers);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    bodyEl.querySelectorAll("[data-rpmspeed]").forEach((b) => {
+      b.addEventListener("click", () => {
+        hrState.modelSpeed = b.dataset.rpmspeed;
+        window.renderHRInterviewLab(root, helpers);
+      });
+    });
+
+    if (hrState.blindMode) {
+      function startRpPhase(phase, sec) {
+        if (hrState.blindTimerId) clearInterval(hrState.blindTimerId);
+        hrState.blindPhase = phase;
+        hrState.blindLeftSec = sec;
+        const clock = bodyEl.querySelector("#hr-blind-clock");
+        const lbl = bodyEl.querySelector("#hr-blind-phase-lbl");
+        const panel = bodyEl.querySelector(".hr-timer-panel");
+        if (panel) panel.className = "hr-timer-panel " + phase;
+        if (clock) clock.textContent = formatSec(sec);
+        if (lbl) {
+          lbl.textContent =
+            phase === "prep" ? "🧠 10s SILENT PREP — رتب النقط في دماغك بس!"
+            : "🎙️ SPEAK NOW! — سجّل إجابتك (45 ثانية)";
+        }
+        hrState.blindTimerId = setInterval(() => {
+          hrState.blindLeftSec--;
+          const cEl = bodyEl.querySelector("#hr-blind-clock");
+          if (cEl) cEl.textContent = formatSec(hrState.blindLeftSec);
+          if (hrState.blindLeftSec <= 0) {
+            clearInterval(hrState.blindTimerId);
+            hrState.blindTimerId = null;
+            if (hrState.blindPhase === "prep") {
+              playShortBeep(920, 0.2);
+              showToast("🎙️ ابدأ كلام دلوقتي! (45 ثانية)");
+              startRpPhase("speak", 45);
+            } else {
+              playShortBeep(640, 0.28);
+              hrState.blindPhase = "done";
+              if (hrState.mediaRecorder && hrState.isRecording) {
+                try { hrState.mediaRecorder.stop(); } catch (_) {}
+              }
+              window.renderHRInterviewLab(root, helpers);
+            }
+          }
+        }, 1000);
+      }
+
+      bodyEl.querySelector("#btn-rp-blind-start").addEventListener("click", () => {
+        playShortBeep(720, 0.12);
+        startRpPhase("prep", 10);
+      });
+      bodyEl.querySelector("#btn-rp-blind-skip").addEventListener("click", () => {
+        playShortBeep(920, 0.16);
+        startRpPhase("speak", 45);
+      });
+      const rReset = bodyEl.querySelector("#btn-rp-blind-reset");
+      if (rReset) {
+        rReset.addEventListener("click", () => {
+          stopBlindTimerAndRec();
+          hrState.blindPhase = "idle";
+          hrState.blindLeftSec = 10;
+          window.renderHRInterviewLab(root, helpers);
+        });
+      }
+      bodyEl.querySelector("#btn-rp-self-rec").addEventListener("click", async () => {
+        if (hrState.isRecording && hrState.mediaRecorder) {
+          try { hrState.mediaRecorder.stop(); } catch (_) {}
+          return;
+        }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+          showToast("سجّلها في تطبيق التسجيل على موبايلك وابعتهالي في الشات!");
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          hrState.recChunks = [];
+          const mr = new MediaRecorder(stream);
+          hrState.mediaRecorder = mr;
+          hrState.isRecording = true;
+          mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) hrState.recChunks.push(ev.data); };
+          mr.onstop = () => {
+            hrState.isRecording = false;
+            try { stream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+            if (hrState.recChunks.length > 0) {
+              const blob = new Blob(hrState.recChunks, { type: mr.mimeType || "audio/webm" });
+              if (hrState.recBlobUrls[q.id]) {
+                try { URL.revokeObjectURL(hrState.recBlobUrls[q.id]); } catch (_) {}
+              }
+              hrState.recBlobUrls[q.id] = URL.createObjectURL(blob);
+            }
+            window.renderHRInterviewLab(root, helpers);
+          };
+          mr.start();
+          showToast("🎙️ التسجيل شغّال — اتكلم بصوت واضح!");
+          const rBtn = bodyEl.querySelector("#btn-rp-self-rec");
+          if (rBtn) {
+            rBtn.className = "btn btn-rose btn-sm";
+            rBtn.textContent = "⏹ وقّف التسجيل واسمع صوتك";
+          }
+        } catch (_) {
+          hrState.isRecording = false;
+          showToast("اسمح بالمايك أو سجّلها على تليفونك وابعتها في الشات.");
+        }
+      });
+    }
+  }
 
   // ---------------- TAB 1 & TAB 4: QUESTION AUDIT + AUDIO + BLIND TRY ----------------
   function renderQuestionStudio(bodyEl, data, group, root, helpers) {

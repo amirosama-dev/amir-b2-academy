@@ -928,6 +928,45 @@ audio.native-audio { width: 100%; height: 40px; border-radius: 10px; margin: 8px
   gap: 8px;
   margin: 14px 0;
 }
+.hr-subnav.hr-subnav-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.hr-sprint-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.hr-sprint-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px 13px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: right;
+}
+.hr-sprint-btn:hover { border-color: var(--border-hi); }
+.hr-sprint-btn.active {
+  border-color: var(--gold);
+  background: linear-gradient(145deg, rgba(245, 196, 81, 0.16), var(--surface-2));
+  color: var(--gold);
+}
+.hr-sprint-btn.completed {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+.hr-watchout-box {
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  border-radius: 11px;
+  padding: 10px 13px;
+  font-size: 0.84rem;
+  color: #fecdd3;
+  margin-bottom: 12px;
+}
 .hr-subnav-btn {
   padding: 11px 10px;
   border-radius: 12px;
@@ -1156,8 +1195,9 @@ audio.native-audio { width: 100%; height: 40px; border-radius: 10px; margin: 8px
 /* ---------- MOBILE RESPONSIVE (390x844 ZERO OVERFLOW) ---------- */
 @media (max-width: 820px) {
   .grid-2, .grid-3, .vocab-grid, .options-grid, .vs-grid, .speed-toggle-bar,
-  .hr-rules-grid, .hr-diag-grid, .hr-fix-cols, .hr-bullets-grid, .hr-sniper-grid { grid-template-columns: 1fr; }
-  .hr-score-strip, .hr-subnav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hr-rules-grid, .hr-diag-grid, .hr-fix-cols, .hr-bullets-grid, .hr-sniper-grid,
+  .hr-sprint-grid { grid-template-columns: 1fr; }
+  .hr-score-strip, .hr-subnav, .hr-subnav.hr-subnav-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 560px) {
   .workspace-switch-bar { padding: 8px 12px; }
