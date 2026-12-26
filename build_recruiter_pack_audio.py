@@ -61,6 +61,8 @@ async def main():
         jobs.append(run_job(q["hrQuestion"], VOICE_HR, VOICE_HR_FB, f"{qid}_hr.mp3", "+0%", 6000))
         jobs.append(run_job(q["modelText"], VOICE_MODEL, VOICE_MODEL_FB, f"{qid}_slow.mp3", "-15%", 45000))
         jobs.append(run_job(q["modelText"], VOICE_MODEL, VOICE_MODEL_FB, f"{qid}_nat.mp3", "+0%", 40000))
+        if q.get("myStyleText"):
+            jobs.append(run_job(q["myStyleText"], VOICE_MODEL, VOICE_MODEL_FB, f"{qid}_my.mp3", "-6%", 35000))
 
     await asyncio.gather(*jobs)
     print(f"DONE: {len(jobs)} MP3 files generated in {OUT_DIR}", flush=True)

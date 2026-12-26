@@ -184,14 +184,14 @@
 
         <div class="hr-score-strip">
           <div class="hr-stat-box">
-            <div class="hr-stat-lbl">Recruiter Pack (Sun 10 AM)</div>
-            <div class="hr-stat-val sky">${rpDone} / ${rpTotal}</div>
-            <div class="hr-stat-sub">Recorded &amp; Ready to Send</div>
+            <div class="hr-stat-lbl">Honest Strict TP Avg (22/24)</div>
+            <div class="hr-stat-val gold">72 / 100</div>
+            <div class="hr-stat-sub">Zero Flattery • Target 80+ B2</div>
           </div>
           <div class="hr-stat-box">
-            <div class="hr-stat-lbl">Mock #1 Retry Score</div>
-            <div class="hr-stat-val emerald">78 / 100</div>
-            <div class="hr-stat-sub">Up +12.6 pts → Target 82+</div>
+            <div class="hr-stat-lbl">Re-Recorded With Energy</div>
+            <div class="hr-stat-val sky">${rpDone} / ${rpTotal}</div>
+            <div class="hr-stat-sub">Sun 10:00 AM TP On-Site</div>
           </div>
           <div class="hr-stat-box">
             <div class="hr-stat-lbl">You MUST Use Mastered</div>
@@ -283,15 +283,17 @@
     const totalPct = Math.round((totalDone / pack.questions.length) * 100);
     const isRecorded = hrProgress.recruiterRecorded.includes(q.id);
     const recUrl = hrState.recBlobUrls[q.id] || "";
-    const modelSrc = hrState.modelSpeed === "slow" ? q.modelAudioSlow : q.modelAudioNat;
     const curGlobalIdx = pack.questions.findIndex((x) => x.id === q.id);
     const nextQ = pack.questions[curGlobalIdx + 1] || null;
+    const scTone = q.myScore == null ? "sky" : q.myScore >= 80 ? "emerald" : q.myScore >= 72 ? "gold" : "rose";
+    const scChip = q.myScore == null ? "mid" : q.myScore >= 80 ? "good" : q.myScore >= 72 ? "mid" : "low";
+    const myFixes = q.myFixes || [];
 
     const phaseLabel =
-      hrState.blindPhase === "prep" ? "🧠 10s SILENT PREP — رتب النقط في دماغك بس!"
-      : hrState.blindPhase === "speak" ? "🎙️ SPEAK NOW! — سجّل إجابتك على الموبايل أو هنا (45 ثانية)"
-      : hrState.blindPhase === "done" ? "✅ الوقت خلص! علّم على السؤال جاهز للإرسال وادخل عاللي بعده"
-      : "جاهز؟ اضغط ابدأ التايمر (10ث تحضير ← 45ث كلام) وسجّلها على الموبايل!";
+      hrState.blindPhase === "prep" ? "🧠 10s SILENT PREP — رتب النقط بطريقتك وخد نفس قوي!"
+      : hrState.blindPhase === "speak" ? "🎙️ SPEAK WITH ENERGY! — صوت عالي وواضح بدون همس (45 ثانية)"
+      : hrState.blindPhase === "done" ? "✅ ممتاز! علّم إنك أعدت تسجيلها بطاقة وادخل عالسؤال اللي بعده"
+      : "جاهز؟ اضغط ابدأ التايمر (10ث تحضير ← 45ث كلام بصوت عالي وطاقة!)";
 
     const timerText =
       hrState.blindPhase === "idle" ? "00:10"
@@ -301,8 +303,8 @@
     bodyEl.innerHTML = `
       <div class="card" style="margin-bottom:14px;">
         <div class="btn-row space-between keep-inline" style="margin-bottom:6px;">
-          <span class="eyebrow gold">🎯 ${esc(pack.meta.deadlineLabel)}</span>
-          <span class="eyebrow emerald">${totalDone} / ${pack.questions.length} Recorded (${totalPct}%)</span>
+          <span class="eyebrow gold">🎯 ${esc(pack.meta.deadlineLabel)} • Strict Avg: ${pack.meta.strictAvg || 72}/100</span>
+          <span class="eyebrow emerald">${totalDone} / ${pack.questions.length} Re-Recorded (${totalPct}%)</span>
         </div>
         <p class="ar muted" style="font-size:0.84rem; margin-bottom:10px;">${esc(pack.meta.subtitleAr)}</p>
         <div class="bar-track" style="margin-bottom:12px;"><div class="bar-fill" style="width:${totalPct}%;"></div></div>
@@ -328,11 +330,13 @@
       <div class="hr-q-pills">
         ${sprintQs.map((item) => {
           const done = hrProgress.recruiterRecorded.includes(item.id);
+          const chipCls = item.myScore == null ? "mid" : item.myScore >= 80 ? "good" : item.myScore >= 72 ? "mid" : "low";
+          const chipTxt = item.myScore == null ? "NEW" : String(item.myScore);
           return `
             <button class="hr-q-pill ${item.id === q.id ? "active" : ""} ${done ? "drilled" : ""}" data-rpq="${item.id}">
               <span class="hr-q-pill-top">
-                <b>Q${item.num}</b>
-                <span class="hr-score-chip ${done ? "good" : "mid"}">${done ? "✓ مسجّل" : "لسه"}</span>
+                <b>Q${item.num} ${done ? "✓" : ""}</b>
+                <span class="hr-score-chip ${chipCls}">${chipTxt}</span>
               </span>
               <span class="hr-q-pill-title">${esc(item.shortTitle)}</span>
             </button>
@@ -342,40 +346,50 @@
 
       <div class="card card-luxury">
         <div class="btn-row space-between keep-inline" style="margin-bottom:8px;">
-          <span class="eyebrow gold">SPRINT ${q.sprint} • Q${q.num} / ${pack.questions.length} • ${esc(q.category)}</span>
+          <span class="eyebrow ${scTone}">SPRINT ${q.sprint} • Q${q.num}/24 • ${q.myScore == null ? "NOT RECORDED YET" : `Strict TP Score: ${q.myScore}/100`}</span>
           <button class="btn ${isRecorded ? "btn-success" : "btn-ghost"} btn-sm" id="btn-rp-toggle-rec-top">
-            ${isRecorded ? "✅ سجّلتها على الموبايل" : "☐ علّم إنك سجّلتها"}
+            ${isRecorded ? "✅ أعدت تسجيلها بطاقة" : "☐ علّم إنك عدّتها بطاقة"}
           </button>
         </div>
 
         <div class="hr-question-box">
           <div class="btn-row space-between keep-inline" style="margin-bottom:8px;">
-            <span style="font-size:0.78rem; font-weight:800; color:var(--sky); letter-spacing:0.6px;">🎧 RECRUITER ASKS YOU:</span>
+            <span style="font-size:0.78rem; font-weight:800; color:var(--sky); letter-spacing:0.6px;">🎧 TP HR ASKS YOU:</span>
             <button class="btn btn-gold btn-sm" id="btn-rp-play-hr">🔊 اسمع السؤال</button>
           </div>
           <div style="font-size:1.02rem; font-weight:700; color:#fff; line-height:1.55;">"${esc(q.hrQuestion)}"</div>
           <div class="ar muted" style="font-size:0.84rem; color:#fde68a; margin-top:8px;">💡 ${esc(q.meaningAr)}</div>
         </div>
 
-        <div class="hr-watchout-box ar">
-          <b>⚠️ ركّز قبل ما تسجّل:</b> ${esc(q.watchOutAr)}
-        </div>
+        ${q.myNoteAr ? `
+          <div class="lesson-card" style="margin-bottom:12px; border-color:${q.myScore != null && q.myScore < 72 ? "rgba(244,63,94,0.5)" : "rgba(245,196,81,0.45)"};">
+            <div class="btn-row space-between keep-inline" style="margin-bottom:4px;">
+              <span style="font-weight:900; font-size:0.86rem; color:${q.myScore != null && q.myScore < 72 ? "#fda4af" : "var(--gold)"};">🎯 تقييم تسجيلك الصريح (بدون مجاملة):</span>
+              <span class="hr-score-chip ${scChip}">${q.myScore == null ? "جديد" : q.myScore + " / 100"}</span>
+            </div>
+            <div class="ar" style="font-size:0.86rem; color:#f4f4f5; line-height:1.6;">${esc(q.myNoteAr)}</div>
+          </div>
+        ` : ""}
 
         <div class="hr-mode-banner">
           <div>
-            <div style="font-weight:800; color:#fff; font-size:0.94rem;">${hrState.blindMode ? "🎯 وضع التجربة العمياء (النص مخفي — سجّل من دماغك!)" : "📚 اسمع إجابة B2 الأول، وبعدها جرّب بدون نص!"}</div>
-            <div class="ar muted" style="font-size:0.8rem;">${hrState.blindMode ? "خد 10 ثواني رتب النقط وسجّل فويس نوت على موبايلك عشان تبعتهولي في أي وقت!" : "اسمعها بـ 0.85x و 1.0x عشان تلقط النطق، وبعدين اخفي النص واتكلم بطريقتك."}</div>
+            <div style="font-weight:800; color:#fff; font-size:0.94rem;">${hrState.blindMode ? "🎯 وضع التجربة العمياء (النص مخفي — اتكلم بطريقتك وبطاقة!)" : "⚡ راجع تعديلاتك بطريقتك إنت (مش اسكريبت محفوظ!)"}</div>
+            <div class="ar muted" style="font-size:0.8rem;">${hrState.blindMode ? "خد 10 ثواني رتب النقط واتكلم بصوت عالي وواضح كأن الـ HR قدامك!" : "بص على الغلطات اللي طلعت منك، اسمع نسختك المتظبّطة، وبعدها اخفي النص وسجّل بطاقة!"}</div>
           </div>
           <button class="btn ${hrState.blindMode ? "btn-ghost" : "btn-gold"}" id="btn-rp-toggle-blind">
-            ${hrState.blindMode ? "📖 رجّع إجابة B2" : "🎙️ اخفي النص وسجّل (Blind Try) →"}
+            ${hrState.blindMode ? "📖 رجّع تعديلاتي" : "🎙️ اخفي النص وسجّل بطاقة (Blind Try) →"}
           </button>
         </div>
 
         ${hrState.blindMode ? `
           <div class="hr-blind-box">
-            <div class="eyebrow gold" style="margin-bottom:8px;">🧠 MENTAL BULLETS ONLY (NO SCRIPT!)</div>
+            <div class="eyebrow gold" style="margin-bottom:8px;">🧠 YOUR OWN BULLETS ONLY (NO SCRIPT!)</div>
             <div class="hr-bullets-grid">
               ${q.mentalBullets.map((b) => `<div class="hr-bullet-chip">${esc(b)}</div>`).join("")}
+            </div>
+
+            <div class="hr-watchout-box ar">
+              <b>⚠️ أوعى تغلط في دول وإنت بتسجّل:</b> ${esc(q.watchOutAr)}
             </div>
 
             <div class="hr-timer-panel ${hrState.blindPhase}">
@@ -392,32 +406,50 @@
                 <button class="btn ${hrState.isRecording ? "btn-rose" : "btn-secondary"} btn-sm" id="btn-rp-self-rec">
                   ${hrState.isRecording ? "⏹ وقّف التسجيل واسمع صوتك" : "🎙️ سجّل صوتك هنا واسمع نفسك (اختياري)"}
                 </button>
-                <span class="ar muted" style="font-size:0.76rem;">أو سجّلها في Voice Recorder على تليفونك وابعتلي الريكوردات في الشات وقت ما تفضى!</span>
+                <span class="ar muted" style="font-size:0.76rem;">أو سجّلها بصوت عالي في تليفونك وابعتهالي في الشات أو فولدر Interview!</span>
               </div>
 
               ${recUrl ? `
                 <div class="hr-playback-box">
-                  <div class="ar" style="font-size:0.8rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🎧 تسجيلك الأخير لـ Q${q.num}:</div>
+                  <div class="ar" style="font-size:0.8rem; font-weight:800; color:#6ee7b7; margin-bottom:6px;">🎧 تسجيلك الجديد لـ Q${q.num}:</div>
                   <audio controls src="${recUrl}" style="width:100%;"></audio>
                 </div>
               ` : ""}
             </div>
           </div>
         ` : `
-          <div class="hr-model-card" style="margin-top:0;">
-            <span class="eyebrow emerald">🎙️ B2 MODEL ANSWER (TAILORED TO AMIR • 35–55s)</span>
-            <div class="speed-toggle-bar" style="margin-top:10px;">
-              <button class="speed-btn ${hrState.modelSpeed === "slow" ? "active" : ""}" data-rpmspeed="slow">🐢 0.85x Slow (سماع النطق واضح)</button>
-              <button class="speed-btn ${hrState.modelSpeed === "nat" ? "active" : ""}" data-rpmspeed="nat">⚡ 1.0x Natural B2 (سرعة الإنترفيو)</button>
+          ${myFixes.length > 0 ? `
+            <div style="margin-bottom:16px;">
+              <div class="eyebrow rose" style="margin-bottom:8px;">🔧 الحاجات اللي لازم تتعدل من تسجيلك إنت</div>
+              ${myFixes.map((f) => `
+                <div class="hr-fix-card">
+                  <div class="hr-fix-cols">
+                    <div class="hr-fix-wrong">
+                      <div class="hr-fix-tag bad">❌ اللي قلته في التسجيل</div>
+                      <div class="hr-fix-text bad">${esc(f.wrong)}</div>
+                    </div>
+                    <div class="hr-fix-right">
+                      <div class="hr-fix-tag ok">✅ قولها كده بطريقتك</div>
+                      <div class="hr-fix-text ok">${esc(f.fix)}</div>
+                    </div>
+                  </div>
+                  <div class="ar muted" style="font-size:0.82rem; color:#d4d4d8; margin-top:8px; padding-top:8px; border-top:1px solid var(--border);">💡 ${esc(f.whyAr)}</div>
+                </div>
+              `).join("")}
             </div>
-            <audio class="native-audio" controls preload="none" src="${esc(modelSrc)}" style="width:100%; margin:8px 0 12px;"></audio>
-            <div class="hr-model-text">${highlightPhrases(q.modelText, q.modelHighlights)}</div>
+          ` : ""}
+
+          <div class="hr-model-card" style="margin-top:0;">
+            <span class="eyebrow emerald">🎙️ إجابتك إنت بعد التظبيط (كلامك وقصتك إنت — بدون أخطاء • 35–45 ثانية)</span>
+            <p class="ar muted" style="font-size:0.8rem; margin:6px 0 8px;">دي نفس إجابتك إنت اللي قلتها في الفويس متظبّطة جرامر ونطق بس (مش اسكريبت محفوظ!) — اسمعها مرة وبعدها اخفي النص وقولها بطريقتك وبصوت عالي!</p>
+            <audio class="native-audio" controls preload="none" src="${esc(q.myStyleAudio || q.modelAudioNat)}" style="width:100%; margin:4px 0 12px;"></audio>
+            <div class="hr-model-text">${highlightPhrases(q.myStyleText || q.modelText, q.modelHighlights)}</div>
           </div>
         `}
 
         <div class="btn-row space-between keep-inline" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
           <button class="btn ${isRecorded ? "btn-success" : "btn-gold"}" id="btn-rp-mark-done">
-            ${isRecorded ? "✅ سجّلتها وجاهزة للكوتش!" : "✅ علّم إنك سجّلت Q" + q.num}
+            ${isRecorded ? "✅ أعدت تسجيل Q" + q.num + " بطاقة!" : "✅ علّم إنك عدّت Q" + q.num + " بطاقة"}
           </button>
           ${nextQ ? `<button class="btn btn-ghost" id="btn-rp-next-q">السؤال التالي (Q${nextQ.num}) →</button>` : `<span class="eyebrow emerald">🏆 آخر سؤال في الورقة!</span>`}
         </div>
